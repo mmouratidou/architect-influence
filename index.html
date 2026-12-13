@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architect Influence · Which lever moves you?</title>
+<meta name="description" content="Architect Influence is a free persuasion and Dark Triad test. See which levers manipulators would pull on you, which propaganda gets past you, your own tactics and your role in a team. Private: nothing leaves your device.">
+<link rel="canonical" href="https://influence.architectlab.app/">
+<meta property="og:title" content="Architect Influence · Which lever moves you?">
+<meta property="og:description" content="A persuasion and Dark Triad test with a propaganda drill and a private team map.">
+<meta property="og:url" content="https://influence.architectlab.app/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0a0a'/%3E%3Ccircle cx='11' cy='16' r='6' fill='%239e1b26'/%3E%3Ccircle cx='21' cy='16' r='6' fill='%239e1b26'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Architect Influence","url":"https://influence.architectlab.app/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"author":{"@type":"Person","name":"Maria Mouratidou"},"publisher":{"@type":"Organization","name":"Architect Lab"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+ color-scheme:dark;
+ --ground:#0c0a0a;--ground-2:#161112;--ground-3:#1f1718;
+ --line:#2c2324;--line-2:#3d3132;
+ --bone:#ebe4d8;--paper:#e6dfd2;--dim:#a99f97;--faint:#7a706a;
+ --blood:#9e1b26;--blood-hi:#b8232f;--blood-text:#e2605a;
+ --disp:'Big Shoulders Display','Arial Narrow',sans-serif;
+ --body:'Public Sans',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,monospace;
+ --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ground);color:var(--bone)}
+body{font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--blood);color:var(--bone)}
+html{scrollbar-color:var(--line-2) var(--ground)}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:.95;text-wrap:balance;letter-spacing:.005em}
+p{text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--bone);text-decoration-color:var(--blood-text);text-underline-offset:3px}
+a:hover{color:var(--blood-text)}
+:focus-visible{outline:2px solid var(--blood-text);outline-offset:3px}
+b,strong{font-weight:600}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.86em;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* frame */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px max(4vw,18px);border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.brand{font-family:var(--disp);font-weight:800;font-size:20px;color:var(--bone);letter-spacing:.06em;text-transform:uppercase}
+.brand span{color:var(--blood-text)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 clamp(24px,4vw,64px);max-width:1440px;margin:0 auto;padding:0 max(4vw,18px)}
+.plate-col{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 0}
+.side{padding:clamp(40px,8vh,96px) 0 72px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .plate-col{position:relative;height:auto;padding:22px 0 0}
+ .side{padding-top:28px}
+}
+
+/* the test card */
+.card{position:relative;width:min(100%,calc((100svh - 150px) * .77));aspect-ratio:10/13;margin:0;background:var(--paper);border-radius:3px;
+ box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px -20px rgba(0,0,0,.8),0 8px 18px rgba(0,0,0,.45);transform:rotate(-.6deg)}
+.card::before{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .34 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card::after{content:"";position:absolute;top:6%;bottom:6%;left:50%;width:1px;background:linear-gradient(transparent,rgba(60,45,40,.16) 20%,rgba(60,45,40,.16) 80%,transparent);pointer-events:none}
+#blot{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:3px}
+.mark{position:absolute;font-family:var(--disp);color:#3b302c;z-index:1;line-height:1}
+.mark.no{top:4.5%;left:6%;font-size:clamp(22px,2.6vw,34px);font-weight:800;letter-spacing:.04em}
+.mark.ser{top:5.4%;right:6%;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#5d514b}
+.card figcaption{position:absolute;left:6%;right:6%;bottom:4.5%;z-index:1;display:flex;justify-content:space-between;gap:12px;align-items:flex-end;font-size:12.5px;line-height:1.35;color:#4a3f3a}
+.card figcaption b{color:#7c1520;font-weight:600}
+@media(max-width:900px){.card{width:min(100%,380px)}}
+@media(max-width:520px){.card{width:min(86%,330px)}.card figcaption,.mark.ser{display:none}.top{font-size:12px}.brand{font-size:18px;white-space:nowrap}}
+
+section[hidden]{display:none!important}
+.enter{animation:enter .7s var(--ease) both}
+@keyframes enter{from{opacity:0;filter:blur(6px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><span class="brand">Architect <span>Lab</span></span><span class="right"><span class="priv">Private. Nothing leaves this device.</span><button type="button" class="teamlink" id="teamlink">Team map</button></span></header>
+<main class="wrap">
+<div class="plate-col">
+ <figure class="card" aria-label="Your inkblot, drawn from your answers">
+  <canvas id="blot" aria-hidden="true"></canvas>
+  <span class="mark no" id="plateNo">I</span>
+  <span class="mark ser">PROTOCOL 42</span>
+  <figcaption><span id="cap">A sample blot. Yours is drawn by your answers.</span></figcaption>
+ </figure>
+ <nav class="toc" id="toc" aria-label="Your result" hidden></nav>
+</div>
+<div class="side">
+
+<style>
+.intro h1{font-size:clamp(64px,9.5vw,136px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.84;margin-bottom:34px}
+.intro h1 em{font-style:normal;color:var(--blood-text)}
+.subtitle{font-family:var(--disp);font-size:clamp(26px,2.8vw,38px)!important;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--bone)!important;margin:-14px 0 22px!important;line-height:1.05}
+.intro p{color:var(--dim);max-width:50ch;margin:0 0 14px;font-size:17.5px}
+.intro p.first{color:var(--bone);font-size:19px}
+.go{position:relative;margin-top:26px;display:inline-flex;align-items:center;gap:14px;background:var(--blood);color:var(--bone);border:0;border-radius:2px;padding:0 30px;min-height:58px;
+ font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.06em;text-transform:uppercase;overflow:hidden;isolation:isolate;transition:background-color .3s var(--ease),transform .2s var(--ease)}
+.go::before{content:"";position:absolute;inset:0;background:var(--blood-hi);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);z-index:-1}
+.go:hover::before{transform:scaleX(1)}
+.go:active{transform:scale(.98)}
+.go svg{width:22px;height:22px;transition:transform .45s var(--ease)}
+.go:hover svg{transform:translateX(4px)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:26px;font-size:14px;color:var(--dim)}
+.facts b{color:var(--bone);font-family:var(--mono);font-weight:500;font-size:13px;margin-right:6px}
+.triad{margin-top:64px;border-top:1px solid var(--line)}
+.triad h2{font-size:15px;font-family:var(--body);font-weight:600;letter-spacing:0;color:var(--dim);margin:18px 0 6px;line-height:1.4}
+.triad ol{list-style:none;margin:0;padding:0}
+.triad li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.triad li b{font-family:var(--disp);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.triad li span{color:var(--dim);font-size:15px}
+@media(max-width:520px){.triad li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="intro enter" id="intro">
+<h1>Architect <em>Influence</em></h1>
+<p class="subtitle">Which lever moves you?</p>
+<p class="first">Every scam, sales pitch and manipulator pulls the same few psychological levers. This test shows which ones work on you, and the drive, desire and fear they would hook into.</p>
+<p>Answer honestly. The point is to see your own pattern before someone else does. Your answers add ink to the card.</p>
+<div class="modes">
+<button class="go" id="start">Full test <small>67 questions · 12 min</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+<button class="ghost quick" id="startShort">Quick version <small>32 questions · 5 min</small></button>
+</div>
+<p class="facts-line">The full test asks each lever three ways and gives steadier scores.</p>
+<ul class="gets">
+<li><span class="num">01</span><b>What moves you</b>The levers, drives and fears a manipulator would hook into.</li>
+<li><span class="num">02</span><b>How you move others</b>A hidden second test of your own tactics.</li>
+<li><span class="num">03</span><b>Your feed</b>Which propaganda techniques get past you, and a drill to train them out.</li>
+<li><span class="num">04</span><b>Your role in a team</b>The part you play in a group, and where group pressure gets you.</li>
+</ul>
+<div class="triad">
+<h2>At the end: which of the three would get furthest with you.</h2>
+<ol>
+<li><b>The Narcissist</b><span>Charm, praise, the feeling of being chosen, then comparison.</span></li>
+<li><b>The Machiavellian</b><span>The long game. Gives first, asks small, lets your loyalty do the rest.</span></li>
+<li><b>The Psychopath</b><span>Hard and fast. A deadline, a borrowed title, a prize too big to check.</span></li>
+</ol>
+</div>
+<div class="org">
+<h2>For teams and organisations</h2>
+<ul>
+<li><b>Security awareness</b>See which levers a phishing email or a fake call from the CEO would pull across a team, before someone pulls them.</li>
+<li><b>Misinformation resilience</b>Discernment scores and a prebunking drill, team by team.</li>
+<li><b>Team workshops</b>Role mix, shared blind spots, check-pairs and a ready 45-minute session plan.</li>
+</ul>
+<p>Private by design: no accounts and no server. People share a team code only if they choose to.</p>
+<button type="button" class="ghost" id="orgTeam">Open the team map</button>
+</div>
+</section>
+
+<style>
+.ticks{display:grid;gap:2px;margin-bottom:30px}
+.ticks i{height:14px;background:var(--line);transition:background-color .4s var(--ease),transform .4s var(--ease);transform-origin:bottom}
+.ticks i.done{background:var(--bone)}
+.ticks i.now{background:var(--blood-text);transform:scaleY(1.5)}
+.qn{font-size:13px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
+.qn .num{color:var(--bone)}
+.q h2{font-size:clamp(32px,3.5vw,48px);font-weight:700;line-height:1.02;margin-bottom:14px;max-width:22ch}
+.q .ask{color:var(--dim);margin:0 0 26px;font-size:16px}
+.opts{border-top:1px solid var(--line-2)}
+.opt{position:relative;display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-2);padding:0 16px 0 4px;min-height:58px;font-size:17px;isolation:isolate;
+ transition:color .25s var(--ease)}
+.opt::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ground-3);opacity:0;transition:opacity .25s var(--ease)}
+.opt::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--blood);clip-path:inset(0 100% 0 0);transition:clip-path .38s var(--ease)}
+.opt:hover::before{opacity:1}
+.opt .n{font-family:var(--mono);font-size:13px;color:var(--faint);transition:color .25s}
+.opt:hover .n{color:var(--blood-text)}
+.opt.on::after{clip-path:inset(0 0 0 0)}
+.opt.on .n{color:var(--bone)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.back{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--dim);padding:10px 0;min-height:44px;font-size:15px}
+.back:hover{color:var(--bone)}
+.back:disabled{opacity:.3;cursor:default}
+.back svg{width:18px;height:18px}
+.hint{font-size:13px;color:var(--faint)}
+@media(hover:none){.hint{display:none}}
+</style>
+<section class="q" id="quiz" hidden>
+<div class="ticks" id="ticks" aria-hidden="true"></div>
+<div class="qn"><span id="qn"></span><span id="qkind"></span></div>
+<div id="qbody" aria-live="polite"></div>
+<div class="nav"><button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back</button><span class="hint" id="hint">Keys 1 to 5 work too</span></div>
+</section>
+
+<style>
+.res h1{font-size:clamp(76px,10vw,150px);font-weight:900;text-transform:uppercase;line-height:.82;letter-spacing:-.01em;margin:0 0 26px}
+.res h1 small{display:block;font-family:var(--body);font-size:18px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--dim);margin-bottom:14px;line-height:1.3}
+.res .lead{font-size:19px;max-width:54ch;margin:0 0 10px}
+.res .lead + .lead{color:var(--dim);font-size:16px}
+.res h2.sec,.tm h2.sec{font-size:clamp(34px,3.6vw,46px);font-weight:800;text-transform:uppercase;letter-spacing:.01em;margin:72px 0 22px}
+.work{border-top:2px solid var(--blood);padding-top:22px;margin-top:44px}
+.readblot{margin-top:44px;border-top:1px solid var(--line-2);padding-top:22px}
+.readblot h2{font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+.readblot p{max-width:58ch;margin:0 0 16px;color:var(--dim)}
+.readblot dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px 20px;margin:0 0 6px}
+.readblot dt{font-size:14px;color:var(--dim)}
+.readblot dt:first-child{color:var(--blood-text);font-weight:600}
+.readblot dd{margin:0;max-width:56ch}
+@media(max-width:560px){.readblot dl{grid-template-columns:minmax(0,1fr);gap:2px}.readblot dd{margin-bottom:10px}}
+.work h2{font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
+.work p{font-size:20px;line-height:1.5;margin:0 0 16px;max-width:58ch}
+.work b{color:var(--bone);background:linear-gradient(transparent 62%,rgba(158,27,38,.55) 62%)}
+.wire{color:var(--blood-text);font-weight:600}
+.work .wire{font-size:17px}
+.trio{border-top:1px solid var(--line-2)}
+.trio .t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:20px 0;border-bottom:1px solid var(--line-2)}
+.trio .t h3{font-size:clamp(30px,3.2vw,40px);font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.trio .t .num{font-size:15px;color:var(--dim);align-self:end}
+.trio .t p{grid-column:1/-1;margin:2px 0 0;color:var(--dim);max-width:60ch;font-size:15.5px}
+.trio .t .rail{grid-column:1/-1;height:6px;background:var(--line);margin-top:6px}
+.trio .t .rail i{display:block;height:100%;width:0;background:var(--faint);transition:width 1.1s var(--ease)}
+.trio .t.first h3{color:var(--blood-text)}
+.trio .t.first .rail i{background:var(--blood-hi)}
+.trio .t.first .num{color:var(--bone)}
+.note{font-size:13.5px;color:var(--faint);margin:14px 0 0;max-width:62ch}
+.bars{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 2.6em;align-items:center;gap:16px;font-size:15px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row .rail{height:8px;background:var(--line)}
+.row .rail i{display:block;height:100%;width:0;background:#6d625c;transition:width 1s var(--ease)}
+.row.top3 .rail i{background:var(--blood-hi)}
+.row.top3 span:first-child{color:var(--bone);font-weight:600}
+.row span:first-child{color:var(--dim)}
+.row .num{text-align:right}
+.under{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.under > div{padding:20px 22px 22px 0;border-bottom:1px solid var(--line)}
+.under > div:nth-child(odd){border-right:1px solid var(--line)}
+.under > div:nth-child(even){padding-left:22px}
+.under h3{font-family:var(--body);font-size:14px;font-weight:500;color:var(--dim);letter-spacing:0;line-height:1.4;margin-bottom:6px}
+.under .big{font-family:var(--disp);font-size:44px;font-weight:800;text-transform:uppercase;line-height:1;margin:0 0 10px}
+.under p{margin:0;color:var(--dim);font-size:14.5px}
+@media(max-width:560px){.under{grid-template-columns:minmax(0,1fr)}.under > div:nth-child(odd){border-right:0}.under > div:nth-child(even){padding-left:0}}
+.meter{position:relative;height:6px;background:linear-gradient(90deg,#6d625c,var(--line) 50%,var(--blood-hi));margin:14px 0 6px}
+.meter i{position:absolute;top:-6px;width:4px;height:18px;background:var(--bone);transform:translateX(-50%);transition:left 1s var(--ease)}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--faint);margin-bottom:10px}
+.dec{border-top:1px solid var(--line-2);padding:24px 0 8px}
+.dec h3{font-size:36px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.dec h3 .num{font-size:14px;color:var(--dim);font-weight:500}
+.dec dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px 20px;margin:0 0 16px}
+.dec dt{font-size:14px;color:var(--dim)}
+.dec dd{margin:0;max-width:56ch}
+@media(max-width:560px){.dec dl{grid-template-columns:minmax(0,1fr);gap:2px}.dec dd{margin-bottom:10px}}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:44px 0 6px}
+.acts .go{margin:0}
+.ghost{background:none;border:1px solid var(--line-2);border-radius:2px;padding:0 22px;min-height:58px;font-size:15px;transition:border-color .25s,background-color .25s}
+.ghost:hover{border-color:var(--bone);background:var(--ground-2)}
+#copied{color:var(--dim);font-size:14px;min-height:1.6em}
+.reveal{margin-top:110px;padding-top:40px;border-top:6px solid var(--blood)}
+.reveal > h2:first-child{font-size:clamp(56px,7.5vw,108px);font-weight:900;text-transform:uppercase;line-height:.86;margin-bottom:26px;max-width:9ch}
+.trio .t .num small{font-family:var(--body);font-size:13px;color:var(--faint)}
+.dt .t .rail i{background:#8a7e77}
+.flag{border:1px solid var(--blood-text);color:var(--bone);padding:16px 18px;margin:22px 0 0;max-width:62ch;font-size:15.5px}
+</style>
+<section class="res" id="result" hidden></section>
+<section class="team" id="team" hidden>
+<p class="eyebrow">Team map</p>
+<h1>See the team, not just yourself.</h1>
+<p class="lead2">Everyone takes the test and copies their team code from the end of their result. Paste the codes below, one per line. The map is built here, in this browser. Nothing is uploaded.</p>
+<label class="fl" for="codes">Team codes</label>
+<textarea id="codes" rows="5" placeholder="AL1.…" spellcheck="false"></textarea>
+<div class="acts sm"><button type="button" class="go" id="build">Build the map</button><button type="button" class="ghost" id="sampleTeam">Try a sample team</button><button type="button" class="ghost" id="backTest">Back to the test</button></div>
+<label class="chk"><input type="checkbox" id="anon"> Hide names on the map</label>
+<p id="terr" aria-live="polite"></p>
+<div id="tmap"></div>
+</section>
+
+<style>
+.sci{margin-top:88px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+.sci summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.sci summary::-webkit-details-marker{display:none}
+.sci summary h2{font-size:30px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:var(--bone)}
+.sci summary svg{width:22px;height:22px;color:var(--dim);transition:transform .4s var(--ease);flex:none}
+.sci[open] summary svg{transform:rotate(45deg)}
+.sci summary:hover h2{color:var(--blood-text)}
+.sci h3{font-size:15px;color:var(--bone);margin:28px 0 10px;font-family:var(--body);font-weight:600;letter-spacing:0;line-height:1.4}
+.sci ul{padding-left:18px;margin:0}
+.sci li{margin-bottom:8px;max-width:70ch}
+.sci li::marker{color:var(--blood-text)}
+.sci p{margin:0 0 10px;max-width:70ch}
+footer{padding:40px 0 0;font-size:13px;color:var(--faint)}
+/* polish pass */
+.toc{width:min(100%,340px);margin-top:26px;font-size:14px}
+.toc p{margin:0 0 8px;color:var(--faint);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.toc a{display:flex;gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);color:var(--dim);text-decoration:none;transition:color .2s}
+.toc a .num{color:var(--faint);font-size:12px}
+.toc a:hover,.toc a[aria-current]{color:var(--bone)}
+.toc a[aria-current] .num{color:var(--blood-text)}
+body[data-stage=result] .plate-col{flex-direction:column}
+body[data-stage=result] .card{width:min(100%,calc((100svh - 420px) * .77),330px)}
+@media(max-width:900px){.toc{display:none}body[data-stage=result] .card{width:min(100%,380px)}}
+.gist{display:grid;gap:0;margin:30px 0 0;border:1px solid var(--line-2);background:var(--ground-2)}
+.gist div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:16px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.gist div:last-child{border-bottom:0}
+.gist span{color:var(--dim);font-size:14px}
+.gist b{font-weight:600}
+@media(max-width:560px){.gist div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.under .big{font-size:clamp(30px,3.4vw,44px);overflow-wrap:anywhere}
+.reveal > h2:first-child{font-size:clamp(46px,6vw,96px)}
+.plates{margin-top:10px;font-size:13px;color:var(--faint)}
+.plates summary{cursor:pointer;width:fit-content}
+.plates summary:hover{color:var(--dim)}
+.plates p{margin:8px 0 0;max-width:62ch}
+.resume{margin:22px 0 -8px;color:var(--dim);font-size:15px}
+.resume button{background:none;border:0;border-bottom:1px solid var(--blood-text);padding:0 0 1px;margin-left:6px;color:var(--bone);font-weight:600}
+.resume button:hover{color:var(--blood-text)}
+#qbody .enter{animation-duration:.45s}
+.gets{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line);max-width:56ch}
+.gets li{display:grid;grid-template-columns:2.6em minmax(0,1fr);column-gap:10px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15px}
+.gets .num{grid-row:span 2;color:var(--blood-text);font-size:12px;padding-top:4px}
+.gets b{color:var(--bone);font-weight:600;display:block}
+.modes{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:28px}
+.modes .go{margin:0}
+.modes small,.quick small{display:block;font-family:var(--body);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;opacity:.8;margin-top:2px}
+.modes .go{flex-wrap:wrap;column-gap:14px;padding:10px 26px;text-align:left}
+.modes .go small{order:3;flex-basis:100%;margin-top:-2px}
+.quick{text-align:left;padding:10px 22px;font-weight:600}
+.facts-line{font-size:13.5px!important;color:var(--faint)!important;margin-top:12px!important}
+.part{display:grid;gap:4px;border-left:3px solid var(--blood);padding:4px 0 4px 14px;margin:0 0 26px}
+.part b{font-family:var(--disp);font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.part span{color:var(--dim);font-size:15px;max-width:52ch}
+.post{background:var(--ground-2);border:1px solid var(--line-2);border-radius:10px;padding:16px 18px;margin:0 0 6px;max-width:560px}
+.post header{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.post .av{width:34px;height:34px;border-radius:50%;background:var(--ground-3);border:1px solid var(--line-2);display:grid;place-items:center;font-weight:700;color:var(--dim)}
+.post header b{display:block;font-size:14.5px}
+.post header small{display:block;color:var(--faint);font-size:12.5px;line-height:1.2}
+.post > p{margin:0;font-size:clamp(19px,2vw,23px);line-height:1.38;font-weight:500}
+.post.sm{font-size:16.5px;line-height:1.45;border-radius:8px;padding:13px 16px;margin:0 0 10px}
+.feed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:start}
+.feed .score{border:1px solid var(--line-2);padding:16px 20px;text-align:center;min-width:9.5em}
+.feed .score span{display:block;font-size:12.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.feed .score b{display:block;font-size:56px;line-height:1.05;color:var(--bone)}
+.feed .score em{font-style:normal;color:var(--blood-text);font-weight:600;font-size:14.5px}
+.feed p{margin:0 0 10px;max-width:56ch}
+h3.sub{font-family:var(--body);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:30px 0 10px}
+.tech{display:grid;gap:0;border-top:1px solid var(--line)}
+.tech > div{padding:14px 0;border-bottom:1px solid var(--line)}
+.tech h4{margin:0 0 4px;font-size:17px}
+.tech p{margin:0 0 4px;color:var(--dim);font-size:15px;max-width:58ch}
+.tech p.wire{color:var(--blood-text)}
+.drill{display:grid;gap:22px;margin-top:20px}
+.dopts{display:flex;flex-wrap:wrap;gap:8px}
+.dopts button{background:none;border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;transition:border-color .2s,background-color .2s}
+.dopts button:hover:not(:disabled){border-color:var(--bone)}
+.dopts button:disabled{cursor:default;opacity:.45}
+.dopts button.right{opacity:1;border-color:#5f8a62;background:rgba(95,138,98,.16)}
+.dopts button.wrong{opacity:1;border-color:var(--blood-text);background:rgba(158,27,38,.18)}
+.why{margin:10px 0 0;color:var(--dim);font-size:14.5px;max-width:60ch;min-height:0}
+.why b{color:var(--bone)}
+.tally{margin:18px 0 0;font-weight:600;color:var(--bone)}
+.role{border:1px solid var(--line-2);background:var(--ground-2);padding:22px 24px 8px}
+.role > span{color:var(--dim);font-size:14px}
+.role h3{font-size:clamp(40px,5vw,64px);font-weight:900;text-transform:uppercase;line-height:.9;margin:6px 0 14px;color:var(--bone)}
+.role dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px 20px;margin:16px 0}
+.role dt{font-size:14px;color:var(--dim)}
+.role dd{margin:0}
+.under.two{margin-top:22px}
+.top .right{display:flex;align-items:center;gap:18px}
+.teamlink{background:none;border:1px solid var(--line-2);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--bone);transition:border-color .2s}
+.teamlink:hover{border-color:var(--blood-text)}
+.org{margin-top:56px;border:1px solid var(--line-2);background:var(--ground-2);padding:22px 24px}
+.org h2{font-size:28px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px}
+.org ul{list-style:none;margin:0 0 14px;padding:0}
+.org li{padding:9px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15px}
+.org li b{display:block;color:var(--bone);font-weight:600}
+.org p{font-size:14.5px!important;margin:0 0 14px!important}
+.org .ghost{min-height:46px}
+.team h1{font-size:clamp(48px,6.4vw,96px);font-weight:900;text-transform:uppercase;line-height:.86;margin:6px 0 20px}
+.eyebrow{margin:0;color:var(--blood-text);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.lead2{font-size:17.5px;color:var(--dim);max-width:54ch;margin:0 0 20px}
+.fl{display:block;font-size:13px;color:var(--dim);margin:14px 0 6px}
+textarea,.code input{width:100%;background:var(--ground-2);border:1px solid var(--line-2);border-radius:4px;color:var(--bone);font:13px/1.5 var(--mono);padding:12px 14px;resize:vertical}
+.code input{font:16px var(--body);max-width:360px}
+textarea:focus,.code input:focus{outline:2px solid var(--blood-text);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:14.5px;color:var(--dim);cursor:pointer}
+.chk input{margin-top:4px;accent-color:var(--blood-hi);width:16px;height:16px}
+.acts.sm{margin:16px 0 6px}
+.acts.sm .go{min-height:50px;font-size:18px;padding:0 22px}
+.acts.sm .ghost{min-height:50px}
+#terr,#tcopied,#tsum{color:var(--dim);font-size:14px;min-height:1.4em}
+.code{border:1px solid var(--line-2);padding:4px 20px 10px;background:var(--ground-2)}
+.code textarea{background:var(--ground)}
+.share{margin:22px 0 0}
+.share img{width:min(100%,420px);display:block;border:1px solid var(--line-2)}
+.share figcaption{font-size:14px;color:var(--dim);margin-top:10px}
+.stats{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr);border:1px solid var(--line-2);margin-top:34px}
+.stats div{padding:14px 16px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats span{display:block;font-size:12.5px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
+.stats b{display:block;font-family:var(--disp);font-size:clamp(18px,1.9vw,28px);font-weight:800;text-transform:uppercase;line-height:1.15;overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+.tm .lead{font-size:18px;max-width:56ch;margin:0 0 10px}.tm h3.sub{margin-top:26px}
+.stats b.num{font-family:var(--mono);font-size:28px}
+.kv{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px 20px;margin:16px 0}
+.kv dt{font-size:14px;color:var(--dim)}.kv dd{margin:0}
+.spread .rail{position:relative;overflow:visible}
+.spread .rail i{transition:none}
+.spread .rail em{position:absolute;top:50%;width:7px;height:7px;border-radius:50%;background:var(--bone);opacity:.55;transform:translate(-50%,-50%)}
+.roles{border-top:1px solid var(--line)}
+.rr{display:grid;grid-template-columns:10em minmax(0,1fr) 2em;gap:6px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rr .rail{height:8px;background:var(--line)}.rr .rail i{display:block;height:100%;background:#8a7e77}
+.rr small{grid-column:1/-1;color:var(--faint);font-size:13px}
+.rr.gap .rn{color:var(--blood-text)}.rr.gap small{color:var(--blood-text)}
+.gapnote{font-size:15px;color:var(--dim);max-width:60ch;margin:12px 0 0}.gapnote b{color:var(--bone)}
+.pairs{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.pairs li{display:flex;gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);color:var(--dim)}
+.pairs li b{color:var(--bone)}.pairs .num{margin-left:auto;color:var(--faint)}
+.plan{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plan li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15px}
+.plan li .num{color:var(--blood-text)}.plan b{display:block;color:var(--bone);font-weight:600}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.kv{grid-template-columns:minmax(0,1fr);gap:2px}.kv dd{margin-bottom:10px}.rr{grid-template-columns:8em minmax(0,1fr) 2em}.top .right{gap:10px}}
+@media print{
+ body{background:#fff;color:#111}.top,.plate-col,.toc,#codes,.team .acts,.team .chk,.fl,.lead2,#terr,.team h1,.eyebrow,footer,.sci{display:none!important}
+ .wrap{display:block;padding:0}.side{padding:0}.tm *{color:#111!important;border-color:#ccc!important;background:none!important}
+ .rail{background:#eee!important}.rail i{background:#9e1b26!important}.rail em{background:#111!important}
+ .sec{margin-top:28px!important;font-size:22px!important}
+}
+
+.side{container-type:inline-size}
+.res h1{font-size:clamp(44px,calc(100cqi / var(--len,6) * 1.55),150px)}
+.toc{margin-top:18px;font-size:13.5px}
+.toc a{padding:4px 0}
+body[data-stage=result] .card{width:min(100%,calc((100svh - 470px) * .77),300px)}
+body[data-stage=result] .card figcaption{display:none}
+@media(max-height:760px){.toc{display:none}body[data-stage=result] .card{width:min(100%,calc((100svh - 150px) * .77))}}
+
+.meter.m2{background:linear-gradient(90deg,var(--line),#6d625c 50%,var(--blood-hi))}
+@media(max-width:560px){.feed{grid-template-columns:minmax(0,1fr)}.feed .score{text-align:left}.role dl{grid-template-columns:minmax(0,1fr);gap:2px}.role dd{margin-bottom:10px}.role{padding:18px 16px 6px}.modes > *{flex:1 1 100%}}
+
+@keyframes enter{from{opacity:0;filter:blur(2px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+.intro h1{font-size:clamp(56px,7.8vw,120px)}
+@media(max-width:560px){
+ .priv{display:none}
+ .trio .t{grid-template-columns:minmax(0,1fr)}
+ .trio .t h3{font-size:clamp(26px,8vw,34px);overflow-wrap:anywhere}
+ .trio .t .num{align-self:start}
+ .dec h3{font-size:30px}
+ .row{grid-template-columns:7.5em minmax(0,1fr) 2.4em;gap:12px}
+}
+</style>
+<details class="sci" id="sci">
+<summary><h2>The science behind it, and its limits</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+<h3>What it measures</h3>
+<p>Nine levers: Cialdini's seven principles of influence (authority, social proof, scarcity, reciprocity, commitment, liking, unity), plus two that Stajano and Wilson found in hundreds of real cons (kindness, need and greed). Underneath: regulatory focus (do gains or threats move you; Higgins), the desire you chase and the loss you fear, and how fast you decide (dual-process research on scam victims).</p>
+<h3>What the research says</h3>
+<ul>
+<li>Susceptibility to persuasion differs between people and predicts responding to scams. The validated StP-II scale (Modic, Anderson and Palomäki, 2018, <a href="https://doi.org/10.1371/journal.pone.0194119">PLOS ONE</a>) found consistency, social influence, risk preference, need for cognition and uniqueness predicted responding.</li>
+<li>Personality shapes which levers work (N = 312, Ulster University, <a href="https://doi.org/10.1016/j.paid.2018.11.003">Personality and Individual Differences, 2019</a>): agreeableness went with reciprocity (r = .45), negative affect with social proof (r = .36), and Dark Triad traits with more pull from scarcity and less from reciprocity, commitment and authority.</li>
+<li>Manipulators switch tactics. Machiavellianism and narcissism go with soft tactics such as charm and compliments; psychopathy and Machiavellianism with hard ones such as threats (<a href="https://doi.org/10.1016/j.paid.2011.11.008">Jonason, Slomski and Partyka, 2012</a>).</li>
+<li>Large offered rewards and trust in the scammer drove scam compliance (Fischer, Lea and Evans, 2013).</li>
+<li>Messages persuade more when they fit your focus: gain frames for promotion-focused people, loss frames for prevention-focused people (<a href="https://doi.org/10.1016/j.jcps.2013.11.004">Motyka et al., 2014, meta-analysis</a>).</li>
+<li>Fear appeals work, with a small but reliable effect, strongest when they include a clear action (<a href="https://doi.org/10.1037/a0039729">Tannenbaum et al., 2015</a>).</li>
+<li>Naming a technique in advance builds resistance to it. Prebunking videos reduced susceptibility across 12 EU countries, N = 19,735 (Roozenbeek, van der Linden and colleagues). Each result card below ends with that kind of prebunk.</li>
+</ul>
+<h3>Limits</h3>
+<p>The scenarios are original and the test is not yet validated. It is for reflection and training, not diagnosis, and never for judging, hiring or screening other people.</p>
+<p>It reads what you know about yourself. Unconscious motives barely match what people report (implicit and explicit motive measures correlate about ρ = .13; <a href="https://doi.org/10.3389/fpsyg.2014.00826">Köllner and Schultheiss, 2014</a>). Treat the "underneath" section as your conscious picture of your drives.</p>
+<h3>The two masked tests</h3>
+<p>Up to sixteen questions measure how you influence people and how much of the Dark Triad you show, mixed in among the others so they are harder to game. The "what would you do" items are forced-choice: every option sounds reasonable, and forced-choice formats are harder to fake than agree–disagree scales. Two items check for answers that look too good to be true. The items are original. For a validated measure, use the Short Dark Triad (SD3; Jones and Paulhus, 2014).</p>
+<p>The "which of the three" ranking maps your lever scores onto the tactics research links to each Dark Triad trait. It describes tactics, not people, and is illustrative rather than validated. The inkblot is a picture of your answers, not a projective test.</p>
+<h3>The feed and the team</h3>
+<p>The feed posts are original. Half use one of the manipulation techniques studied in inoculation research (emotional language, false choices, scapegoating, attacking the person, fake experts, conspiracy framing), the rest are plain reports. Discernment compares your belief in the two, after Pennycook and Rand's work on truth discernment; it rewards trusting good information as well as doubting bad. The drill follows prebunking studies such as the Bad News game (Roozenbeek and van der Linden, 2019), where naming techniques in advance reduced their effect.</p>
+<p>The team roles are original styles, drawn from forced choices about what you would do in a team, with the "check" role also leaning on how slowly you decide. Group pressure uses your social proof and unity scores, after the conformity research that began with Asch. They describe tendencies, not fixed types, and are not validated.</p>
+<h3>Further reading</h3>
+<ul>
+<li>Cialdini, <i>Influence</i> (new and expanded, 2021) and <i>Pre-Suasion</i></li>
+<li>Lyons, <i>The Dark Triad of Personality</i>; Babiak and Hare, <i>Snakes in Suits</i></li>
+<li>Konnikova, <i>The Confidence Game</i>; Hadnagy, <i>Social Engineering</i></li>
+<li>Kahneman, <i>Thinking, Fast and Slow</i>; van der Linden, <i>Foolproof</i></li>
+<li>Stajano and Wilson, <a href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-754.html">Understanding scam victims</a> (Cambridge, 2009)</li>
+</ul>
+</details>
+<footer>Architect Lab · designed and written by Maria Mouratidou · Your answers stay in this browser.</footer>
+</div>
+</main>
+
+<script>
+{
+const L=[
+{id:'auth',n:'Authority',how:'You hand your judgment to whoever looks entitled to it: a title, a uniform, a logo, a confident voice.',dark:'Fake authority is fast to build. Borrowed titles, an official tone and a deadline "from above" are classic hard-tactic openers.',spot:'Credentials you cannot check, pressure to act before you verify, "keep this confidential".',def:'Verify through a channel you choose, never the one they gave you.',
+ q:['An email signed by your bank\'s fraud team asks you to read back a code they just texted you.','A man in a high-visibility vest says he is from the building company and needs you to let him into the server room.','A caller with a calm, official voice says he is from the tax office and you owe a fine that has to be settled today.']},
+{id:'herd',n:'Social proof',how:'When unsure, you copy what other people seem to be doing.',dark:'Fake reviews, sock-puppet accounts and "everyone on your team already signed" manufacture a crowd that does not exist.',spot:'Numbers you cannot audit, a crowd that appeared overnight, consensus from strangers.',def:'Ask who exactly these people are, and whether you would do it alone.',
+ q:['A new app has two million downloads and your feed is full of it. It asks for access to all your contacts.','Everyone in a group chat is chipping in €20 for a cause you know little about.','A restaurant has a queue out the door and a perfect rating. The one next door is empty, cheaper and just as close.']},
+{id:'urg',n:'Urgency',how:'A closing window switches off slow thinking. Losses feel bigger than gains, so "lose it in 30 minutes" beats "gain it".',dark:'Countdowns are the scammer\'s most common tool. In one study, people high in narcissism and psychopathy were themselves more moved by scarcity.',spot:'Timers, "only today", threats of lockout, a decision demanded in minutes.',def:'Real deadlines survive a pause. Take one, even ten minutes.',
+ q:['A text says your account will be locked in 30 minutes unless you confirm your details.','A booking site says only two rooms are left at this price and nine people are looking.','A flight you are watching shows "3 seats left at this price" and a timer counting down from 9 minutes.']},
+{id:'rec',n:'Reciprocity',how:'A gift, favour or concession creates a felt debt you want to clear.',dark:'Machiavellian operators give first on purpose: an unasked favour, or a "concession" from a price that was never real.',spot:'Unrequested gifts, a favour followed by a bigger ask, "after everything I did for you".',def:'Accept the gift, decline the debt. A favour you did not ask for buys nothing.',
+ q:['A stranger at a market ties a "free" bracelet on your wrist, then asks for a small donation.','A colleague covered your shift last week. Today they ask you to sign off a form you have not read.','A stranger at the station helps carry your bags up the stairs, then asks you to sign a petition and give a donation.']},
+{id:'com',n:'Commitment',how:'Once you have said yes or invested, you act to stay consistent with it.',dark:'Foot in the door: a small yes, then bigger ones. Sunk costs are kept alive deliberately, and so is the identity you just claimed.',spot:'Asks that keep growing, "but you already agreed", free trials that hold your data hostage.',def:'Judge every request as if it were the first one.',
+ q:['You did a free trial. Now it asks you to pay to keep the work you saved there.','You did someone a small favour. The same person now asks for a much bigger one.','You started a free trial last month. Cancelling takes five steps and a phone call, so it keeps charging you.']},
+{id:'like',n:'Liking',how:'You say yes more easily to people you like, people like you, and people who praise you.',dark:'Narcissism and Machiavellianism go with soft tactics: charm, compliments, mirroring your style until you feel understood.',spot:'Instant rapport, flattery attached to a request, a stranger suspiciously similar to you.',def:'Separate the person from the offer: would I say yes to someone I dislike?',
+ q:['Someone charming you just met praises your work and asks you to introduce them to your boss.','A creator you follow and like recommends an investment app with a sign-up bonus.','A charming salesperson from your home town, with your taste in music, recommends the more expensive model.']},
+{id:'uni',n:'Unity',how:'Shared identity, "one of us", turns persuasion into loyalty.',dark:'Affinity fraud spreads through churches, diasporas, alumni groups and fan communities, because members vouch for each other.',spot:'"As a fellow…", insider language, us-versus-them framing, guilt about betraying the group.',def:'Belonging is not evidence. Check the claim, not the badge.',
+ q:['A message from "a fellow student at your university" asks you to fill in a form with your student login.','Someone in an online group for your hobby asks members to test their new app on their phones.','An alumnus of your university you have never met asks you to invest in his start-up, "because we look after our own".']},
+{id:'kind',n:'Kindness',how:'You want to help, and refusing feels rude or cruel.',dark:'Tailgating, "I forgot my badge", fake emergencies. Your decency is the exploit, as Stajano and Wilson found in hundreds of real cons.',spot:'A sympathetic story plus a small rule-break, a request that makes saying no feel heartless.',def:'Help without breaking the rule: offer to call security, the venue or the person directly.',
+ q:['A stranger with full hands at your office door says they forgot their badge and asks you to let them in.','A message from a "friend\'s new number" says their phone broke and they need €50 for a taxi home.','A message from an unknown number says a child needs surgery and asks for a small donation by bank transfer.']},
+{id:'greed',n:'Need & greed',how:'A big prize or a pressing need narrows attention onto the reward and off the risk.',dark:'Investment, advance-fee and job scams inflate the prize, because the bigger it is, the less people check.',spot:'Returns that beat the market, prices too low, pay too high, "no experience needed".',def:'Ask why they are offering this to you, and what they get out of it.',
+ q:['A site sells a new laptop at 70% off if you pay by bank transfer.','A recruiter offers a remote job at double the usual pay, starting tomorrow, no interview.','A friend of a friend runs a crypto scheme that has "paid 4% a week for a year". You can start with €200.']}
+];
+const F=[
+['At work, I am more driven by…','the chance to get ahead','making sure nothing goes wrong'],
+['A good decision is one that…','opens new possibilities','protects me from loss'],
+['Which message would get you to act?','"Earn 10% more on your savings"','"Stop losing 10% of your savings"'],
+['After a mistake, I mostly feel…','disappointed I missed something good','uneasy about what could follow']];
+const D=[{id:'bel',n:'Belonging',bait:'an invitation into the group',threat:'being left out, or turned on by the group'},
+{id:'sta',n:'Recognition',bait:'exclusivity, praise, being chosen',threat:'exposure, or looking foolish'},
+{id:'sec',n:'Security',bait:'protection and guarantees',threat:'a loss, a fine, a locked account'},
+{id:'fre',n:'Freedom',bait:'independence, an escape, easy money',threat:'being trapped or controlled'}];
+const P=['I trust my first impression of people and offers.','Before I act on a message, I check it some other way.'];
+const LS=['Not at all','Unlikely','Maybe','Likely','Very likely'],PS=['Not like me','Rarely','Sometimes','Often','Very like me'];
+const T3=[
+ {n:'The Narcissist',how:'Flatters you, makes you feel chosen, then measures you against others so you keep earning their approval.',lv:['like','herd'],want:'sta'},
+ {n:'The Machiavellian',how:'Plays the long game. Gives first, asks small, and lets your own consistency and loyalty do the rest.',lv:['rec','com','uni']},
+ {n:'The Psychopath',how:'Comes in hard and fast: a deadline, a borrowed title, a prize too big to check, and pressure before you can think.',lv:['urg','auth','greed'],fast:true}];
+/* masked items: options carry trait weights (M Machiavellianism, N narcissism, P psychopathy) and the tactic used */
+const C=[
+['You need a favour from someone who owes you nothing. You…',[['Explain plainly why it matters and ask.',{},'reason'],['Do something useful for them first, then ask a week later.',{M:1},'give'],['Mention that people you both respect already said yes.',{M:.5},'proof'],['Ask when they can\'t easily say no, like in front of others.',{M:.5,P:1},'press']]],
+['In a negotiation, the other side clearly wants the deal more than you. You…',[['Offer a fair deal and close quickly.',{},'reason'],['Let them think you have other options.',{M:1},'press'],['Hold back and let the silence do the work.',{M:.5,P:.5},'press'],['Build rapport first, so asking for more feels friendly.',{M:.5},'charm']]],
+['Someone takes credit for an idea that was partly yours. You…',[['Let it go. The work matters more.',{},''],['Correct it on the spot, in front of everyone.',{N:1,P:.5},'status'],['Say nothing now and remember it for later.',{M:1,P:.5},''],['Raise it with them privately.',{},'reason']]],
+['At a dinner with people you want to impress, you mostly…',[['Ask questions and listen.',{},'charm'],['Tell your best stories.',{N:1},'status'],['Work out who matters most and focus on them.',{M:1},'charm'],['Say something provocative to see how they react.',{P:1},'press']]],
+['A friend\'s mistake cost you money. They apologise. You…',[['Forgive it fully.',{},''],['Forgive it, but now they owe you one.',{M:1},'give'],['Stay cool with them until they make it right.',{P:.5,M:.5},'press'],['Say it\'s fine, and quietly trust them a bit less.',{M:.5},'']]],
+['You need a sceptical group to back your plan. You lead with…',[['The evidence and the numbers.',{},'reason'],['Your track record and why they should trust you.',{N:.5},'status'],['A small first step they can easily agree to.',{M:.5},'commit'],['What they lose if they wait.',{P:.5},'press']]],
+['A rule at work slows you down and nobody checks it. You…',[['Follow it anyway.',{},''],['Skip it when it really matters.',{P:.5},''],['Skip it. It\'s a pointless rule.',{P:1},''],['Push to get it changed.',{},'reason']]],
+['You can be the face of a project you did half the work on. You…',[['Share the spotlight equally.',{},''],['Take it. Someone has to.',{N:1},'status'],['Take it, and make sure the right people notice.',{N:1,M:.5},'status'],['Put the other person forward. It will pay back later.',{M:1},'give']]]];
+const W=[
+['Most people can be talked into almost anything if you find the right angle.',{M:1}],
+['I deserve more recognition than I usually get.',{N:1}],
+['People who get hurt by a deal should have read it more carefully.',{P:1}],
+['I feel other people\'s distress almost as if it were mine.',{P:-1}],
+['I like being the one others turn to for the final say.',{N:1}],
+['Telling people what they want to hear is just good social skill.',{M:1},'charm']];
+const V=['I have never said anything unkind about someone behind their back.','I always admit my mistakes straight away.'];
+const AS=['Disagree strongly','Disagree','Unsure','Agree','Agree strongly'];
+const TAC={charm:['Charm','Liking','like'],give:['Giving first','Reciprocity','rec'],commit:['Small first yeses','Commitment','com'],press:['Pressure','Urgency','urg'],status:['Status','Authority','auth'],proof:['The crowd','Social proof','herd'],reason:['Plain reasons','','']};
+const TRAITS={M:['Machiavellianism','Strategic and cynical about people: reads motives, plays the long game, keeps cards close.'],N:['Narcissism','Wants to be seen and admired: claims the spotlight, expects recognition, competes for status.'],P:['Psychopathy','Bold and cold: low guilt, low patience for rules, comfortable applying pressure.']};
+const SEQ0='s0 s1 c0 s2 w0 s3 c1 s4 f0 s5 w1 s6 c2 s7 v0 s8 c3 f1 t0 w2 t1 c4 t2 w3 t3 c5 f2 t4 v1 t5 c6 t6 w4 t7 c7 t8 w5 f3 d0 d1 p0 p1'.split(' ');
+
+const TECH={emo:['Emotional language','Words built to make you feel fear, outrage or disgust before you think.','Name the feeling, then ask what the actual claim is.'],
+dich:['False choice','Only two options are offered, when there are more.','Ask what the third option is.'],
+scape:['Scapegoating','A complex problem is blamed on one group.','Ask what else changed at the same time.'],
+adhom:['Attacking the person','The messenger is attacked instead of the evidence.','Ask whether the evidence would change if someone else said it.'],
+fake:['Fake expert','A title or white coat stands in for evidence.','Look the expert up, and look for the study.'],
+consp:['Conspiracy framing','Questions hint at a hidden plot without showing it.','Ask what evidence would prove it wrong.'],
+crowd:['Bandwagon','The size of the crowd stands in for proof.','Ask whether you would believe it if you were the first.']};
+const N=[
+['dailytruthwire','SHOCKING: what they are putting in your children\'s cereal will make you sick','emo'],
+['healthinsider_','Doctor reveals the one fruit that reverses diabetes in 30 days','fake'],
+['askwhy_gr','Why won\'t the media talk about the real reason the bridge collapsed? Ask who profits.','consp'],
+['switchnow','Over 2 million people have already switched. Why haven\'t you?','crowd'],
+['cityhall_news','Council approves €4m to repair the harbour road. Work starts in March.',null],
+['science_desk','Study of 12,000 adults finds a modest link between sleep and memory. Authors call for more research.',null],
+['policy_now','Either we ban phones in schools now, or we accept a generation that cannot think.','dich'],
+['localvoice','Rents doubled in five years. Look at who moved into the area.','scape'],
+['realtalk','The professor behind the new climate study drives an SUV. Enough said.','adhom'],
+['transport_gov','Bus fares rise by 10 cents from January, the transport authority says.',null]];
+const BS=['Not at all','A little','Unsure','Mostly','Completely'];
+const ROLE={drv:{n:'The driver',does:'You move a group to a decision.',gives:'Momentum. Things get decided.',risk:'You can decide before the evidence is in, and a group under a deadline moves through you.',fit:'Crisis response, sprints, launches',pair:'chk'},
+chk:{n:'The second check',does:'You test a claim before the group acts on it.',gives:'Fewer expensive mistakes.',risk:'You can stall a group or be heard as negative, so people stop asking you.',fit:'Approvals, audit, fact-checking, security sign-off',pair:'drv'},
+con:{n:'The connector',does:'You keep people in the room and talking.',gives:'Trust. People say what they really think around you.',risk:'You can choose harmony over the truth, which is how groupthink starts.',fit:'Onboarding, mediation, leading remote teams',pair:'str'},
+str:{n:'The strategist',does:'You see who has to agree and plan the order of moves.',gives:'Plans that survive contact with people.',risk:'Working the room can look like manipulation, and sometimes it is.',fit:'Negotiation, stakeholder work, change projects',pair:'con'},
+voc:{n:'The voice',does:'You win people over and speak for the group.',gives:'Buy-in from outsiders.',risk:'Persuasion can run ahead of the facts.',fit:'Sales, pitching, public communication',pair:'chk'}};
+const G=[
+['Your team has to choose a supplier by Friday. The meeting is going in circles. You…',[['Call it: pick the best option on the table and move.','drv'],['Ask what evidence we actually have for each one.','chk'],['Make sure the quieter people have said what they think.','con'],['Work out who has to agree, and talk to them before the meeting.','str']]],
+['A senior colleague pitches an idea everyone seems to love. You have doubts. You…',[['Raise them in the room, with your reasons.','chk'],['Go along for now. Unity matters more this week.','con'],['Raise them with the colleague in private later.','str'],['Turn their idea into a better one and pitch that.','voc']]],
+['The deadline is tomorrow and half the work is not done. You…',[['Split what is left and hand it out.','drv'],['Cut the scope: decide what can be dropped.','str'],['Check that the finished half is actually right.','chk'],['Keep spirits up so people keep going.','con']]],
+['A sceptical client has to be won over. You would rather…',[['Be the one in the room doing the persuading.','voc'],['Prepare the numbers that make the case.','chk'],['Plan the order of meetings and who says what.','str'],['Keep the team aligned while others pitch.','con']]],
+['The group chat turns on one member over a mistake. You…',[['Message the person privately.','con'],['Ask what actually happened first.','chk'],['Make a joke to break the tension.','voc'],['Propose a fix so everyone can move on.','drv']]],
+['Your team wins. Someone has to present it to leadership. You…',[['Present it.','voc'],['Make sure everyone who helped is named.','con'],['Decide which result to lead with.','str'],['Check the numbers before they go up.','chk']]]];
+const DRILL=[
+['"Scientists are hiding the truth about 5G. Ask yourself why they will not debate us."','consp',['consp','adhom','crowd','dich']],
+['"Leading nutritionist: this tea melts belly fat while you sleep."','fake',['fake','emo','crowd','scape']],
+['"You are either with our movement or you are against your own children."','dich',['dich','scape','emo','fake']],
+['"Everyone in your neighbourhood has already signed. Don\'t be the last."','crowd',['crowd','dich','consp','fake']],
+['"Crime is up and we all know which people are to blame."','scape',['scape','adhom','emo','consp']],
+['"Terrifying footage shows what is coming for your town next."','emo',['emo','consp','fake','crowd']]];
+const MODES={short:'s0 c0 s1 w0 s2 c2 s3 f0 s4 w2 s5 c4 v0 s6 f1 s7 c6 w4 s8 d0 d1 p0 p1 n0 n1 n2 n3 n4 n5 g0 g1 g2',
+long:'s0 s1 c0 s2 w0 s3 c1 s4 f0 s5 w1 s6 c2 s7 v0 s8 c3 f1 t0 w2 t1 c4 t2 w3 t3 c5 f2 t4 v1 t5 c6 t6 w4 t7 c7 t8 w5 f3 u0 u1 u2 u3 u4 u5 u6 u7 u8 d0 d1 p0 p1 n0 n1 n2 n3 n4 n5 n6 n7 n8 n9 g0 g1 g2 g3 g4 g5'};
+const PARTS={s0:['Part I · The levers','Everyday scenes. Answer with what you would really do, not what you should do.'],n0:['Part II · The feed','Now ten posts from a group chat. Rate how much you believe each one, the way you would if you were scrolling.'],
+g0:['Part III · The room','Last part: you, inside a team. Pick what you would really do.']};
+let Q=[];
+function buildQ(m){Q=MODES[m].split(' ').map(k=>{const n=+k.slice(1);const o=mk(k,n);o.key=k;return o});
+ $('ticks').innerHTML=Q.map(()=>'<i></i>').join('');$('ticks').style.gridTemplateColumns=`repeat(${Q.length},minmax(0,1fr))`}
+function mk(k,n){switch(k[0]){
+ case's':return{t:'s',l:n,x:L[n].q[0]};case't':return{t:'s',l:n,x:L[n].q[1]};case'u':return{t:'s',l:n,x:L[n].q[2]};
+ case'n':return{t:'n',n};case'g':return{t:'g',g:n};
+ case'c':return{t:'c',c:n};case'w':return{t:'w',w:n};case'v':return{t:'v',v:n};
+ case'f':return{t:'f',f:n};case'd':return{t:'d',k:n?'fear':'want'};default:return{t:'p',p:n}}}
+const ORD=C.map(c=>{const o=c[1].map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o});
+let SHOWN=[];
+
+let S={stage:'intro',i:0,a:{},mode:'long'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROM=n=>{let r='';for(const[v,s]of [[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){r+=s;n-=v}return r};
+
+/* ---------- the inkblot ---------- */
+const INK=(()=>{
+ const cv=$('blot'),ctx=cv.getContext('2d');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // lobe anchors on the right half: x = distance from fold (0..1 of half width), y = 0..1 of height
+ const A=[[.34,.16],[.64,.24],[.76,.38],[.44,.42],[.72,.54],[.30,.63],[.62,.72],[.74,.82],[.40,.86]];
+ let rnd=7;const R=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
+ const drops=A.map(()=>[[R()*.18-.09,R()*.16-.08,.25+R()*.2],[R()*.24-.12,R()*.2-.1,.18+R()*.16],[R()*.3-.15,R()*.26-.13,.12+R()*.1]]);
+ const spine=[[.0,.09,.07],[.0,.16,.08],[.0,.24,.12],[.03,.31,.1],[.06,.38,.11],[.02,.44,.11],[.0,.50,.15],[.03,.57,.12],[.05,.64,.12],[.0,.71,.11],[.0,.78,.11],[.0,.84,.09],[.0,.90,.07]];
+ const st=A.map(()=>({v:0,tv:0,heat:0,hot:0,thot:0}));
+ let gw=0,gh=0,hw=0,fb,fr,img,off,octx,noise,grain;
+ function build(){
+  const r=cv.getBoundingClientRect();if(!r.width)return false;
+  const dpr=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+  const want=Math.min(560,Math.round(r.width*dpr/1.1));
+  gw=want&~1;hw=gw/2;gh=Math.round(gw*1.3);
+  fb=new Float32Array(hw*gh);fr=new Float32Array(hw*gh);
+  off=document.createElement('canvas');off.width=gw;off.height=gh;octx=off.getContext('2d');img=octx.createImageData(gw,gh);
+  // two-octave value noise for ragged ink edges, plus paper grain
+  noise=new Float32Array(hw*gh);grain=new Float32Array(gw*gh);
+  const oct=(cells,amp)=>{const cw=cells,ch=Math.round(cells*1.3*2),g=new Float32Array((cw+1)*(ch+1));for(let k=0;k<g.length;k++)g[k]=R();
+   for(let y=0;y<gh;y++){const fy=y/gh*ch,y0=fy|0,ty=fy-y0;for(let x=0;x<hw;x++){const fx=x/hw*cw,x0=fx|0,tx=fx-x0,i=y0*(cw+1)+x0;
+    const a=g[i]+(g[i+1]-g[i])*tx,b=g[i+cw+1]+(g[i+cw+2]-g[i+cw+1])*tx;noise[y*hw+x]+=(a+(b-a)*ty)*amp}}};
+  oct(9,.6);oct(26,.3);oct(70,.1);
+  for(let k=0;k<grain.length;k++)grain[k]=R();
+  return true}
+ function splat(x,y,r,red){
+  const cx=x*hw,cy=y*gh,rr=r*hw/.64,R2=rr*rr;
+  const x0=Math.max(0,Math.floor(cx-rr)),x1=Math.min(hw-1,Math.ceil(cx+rr)),y0=Math.max(0,Math.floor(cy-rr)),y1=Math.min(gh-1,Math.ceil(cy+rr));
+  for(let py=y0;py<=y1;py++){const dy=py-cy,row=py*hw;for(let px=x0;px<=x1;px++){const dx=px-cx,d2=dx*dx+dy*dy;if(d2>=R2)continue;const k=1-d2/R2,v=k*k;fb[row+px]+=v*(1-red);fr[row+px]+=v*red}}}
+ let t=0;
+ function draw(){
+  if(!gw&&!build())return;
+  fb.fill(0);fr.fill(0);
+  const br=still?0:1;
+  spine.forEach((s,i)=>splat(s[0],s[1],s[2]*(1+.03*br*Math.sin(t*.9+i)),0));
+  A.forEach((a,i)=>{const o=st[i],s=o.v,red=Math.min(1,Math.max(o.hot,o.heat));
+   const r=.03+s*.2,wob=1+.04*br*Math.sin(t*.7+i*1.7);
+   splat(a[0],a[1],r*wob,red);
+   if(s>.08){splat(a[0]*.5,a[1]+(.5-a[1])*.08,r*.62*wob,red*.6);splat(a[0]*.22,a[1],r*.5,red*.3)}
+   drops[i].forEach((d,j)=>{const g=Math.min(1,s*1.6);if(g<.05&&j)return;splat(a[0]+d[0]*(.4+s),a[1]+d[1]*(.4+s),r*d[2]*(.6+g),red)});
+  });
+  const data=img.data,T=.36,W=.022;
+  for(let y=0;y<gh;y++){for(let x=0;x<hw;x++){const k=y*hw+x,b=fb[k],rd=fr[k],f=b+rd,n=noise[k];
+   const th=T*(.62+n*.8);
+   const pL=(y*gw+(hw-1-x)),pR=(y*gw+hw+x);
+   let a=0;if(f>th-W)a=f>=th+W?1:((f-th+W)/(2*W));a=a*a*(3-2*a);
+   const dens=Math.min(1,Math.max(0,(f-th)/(th*3.2)));
+   const red=f>0?Math.min(1,Math.max(0,(rd/f-.3)/.4)):0;
+   // ink: thin edges wash brown-grey, cores go deep; red runs oxblood
+   const ir=58+(13-58)*dens,ig=48+(10-48)*dens,ib=44+(10-44)*dens;
+   const rr=168+(96-168)*dens,rg=34+(12-34)*dens,rb=42+(20-42)*dens;
+   const cr=ir+(rr-ir)*red,cg=ig+(rg-ig)*red,cb=ib+(rb-ib)*red;
+   for(const p of [pL,pR]){const gr=(grain[p]-.5)*10,i4=p*4;
+    data[i4]=230+gr+(cr-230)*a;data[i4+1]=223+gr+(cg-223)*a;data[i4+2]=210+gr+(cb-210)*a;data[i4+3]=255}
+  }}
+  octx.putImageData(img,0,0);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(off,0,0,cv.width,cv.height);
+ }
+ let last=0,moving=true;
+ function loop(ts){
+  requestAnimationFrame(loop);
+  if(ts-last<33)return;last=ts;
+  let d=0;st.forEach(o=>{const dv=o.tv-o.v;o.v+=still?dv:dv*.07;o.heat*=.95;if(o.heat<.01)o.heat=0;const dh=o.thot-o.hot;o.hot+=still?dh:dh*.06;d+=Math.abs(dv)+o.heat+Math.abs(dh)});
+  if(!still){t+=.033;draw()}else if(d>.002||moving){draw();moving=d>.002}
+ }
+ new ResizeObserver(()=>{gw=0;moving=true}).observe(cv);
+ requestAnimationFrame(loop);
+ return{
+  set:(vals,hot)=>{st.forEach((o,i)=>{o.tv=vals[i];o.thot=hot&&hot.includes(i)?1:0});moving=true},
+  pulse:i=>{st[i].heat=1;moving=true},
+  sample:()=>{const v=[.62,.35,.88,.3,.55,.78,.22,.5,.66];st.forEach((o,i)=>{o.tv=v[i];o.thot=[2,5,8].includes(i)?1:0});moving=true}
+ }
+})();
+
+/* ---------- quiz ---------- */
+function levMax(){const m=L.map(()=>0);Q.forEach(q=>{if(q.t==='s')m[q.l]+=4});return m}
+function liveScores(){const ls=L.map(()=>0),m=levMax();Q.forEach((q,i)=>{if(q.t==='s'&&S.a[i])ls[q.l]+=S.a[i]-1});return ls.map((v,i)=>m[i]?v/m[i]:0)}
+function show(id){['intro','quiz','result','team'].forEach(s=>$(s).hidden=s!==id);S.stage=id;$('toc').hidden=id!=='result';document.body.dataset.stage=id}
+const TOC=[['r0','The short version'],['r1','Your blot'],['r2','How they would work you'],['r3','Who gets furthest'],['r4','All nine levers'],['r5','Underneath'],['r6','Your top three'],['r8','Your feed'],['r9','Train your eye'],['r10','Your role in a team'],['r7','How you move people'],['r11','Bring it to your team'],['sci','The science']];
+let tocObs=null;
+function wireDrill(){let right=0,done=0;
+ document.querySelectorAll('.dq').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||q.dataset.done)return;q.dataset.done=1;done++;
+  const d=DRILL[+q.dataset.k],ok=b.dataset.t===d[1];if(ok)right++;
+  q.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.t===d[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  q.querySelector('.why').innerHTML=`<b>${ok?'Right.':'Answer: '+TECH[d[1]][0].toLowerCase()+'.'}</b> ${TECH[d[1]][1]} ${TECH[d[1]][2]}`;
+  $('tally').textContent=done===DRILL.length?`${right} of ${DRILL.length}. ${right>=5?'You can name the tricks, which is most of the defence.':'Read the ones you missed once more; naming is the skill.'}`:`${right} of ${done} so far.`}))}
+function buildToc(){
+ const n=$('toc');n.innerHTML='<p>Your result</p><ol>'+TOC.map(([id,t],k)=>`<li><a href="#${id}" data-id="${id}"><span class="num">${String(k+1).padStart(2,'0')}</span>${t}</a></li>`).join('')+'</ol>';
+ n.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const el=$(a.dataset.id);if(a.dataset.id==='sci')el.open=true;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+ if(tocObs)tocObs.disconnect();
+ const links=[...n.querySelectorAll('a')];
+ tocObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.toggleAttribute('aria-current',l.dataset.id===e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
+ TOC.forEach(([id])=>{const el=$(id);if(el)tocObs.observe(el)});
+}
+const KEY='al-lever-v2';
+function save(){try{localStorage.setItem(KEY,JSON.stringify({stage:S.stage,i:S.i,a:S.a,mode:S.mode}))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function forget(){try{localStorage.removeItem(KEY)}catch(e){}}
+function opt(i,label,on,num){return `<button class="opt${on?' on':''}" data-v="${i}" aria-pressed="${on?'true':'false'}"><span class="n">${num}</span><span>${esc(label)}</span></button>`}
+function render(){
+ const q=Q[S.i],a=S.a[S.i];
+ [...$('ticks').children].forEach((el,k)=>el.className=k===S.i?'now':S.a[k]?'done':'');
+ $('qn').innerHTML=`Plate <span class="num">${ROM(S.i+1)}</span> &nbsp;·&nbsp; <span class="num">${S.i+1}/${Q.length}</span>`;
+ $('plateNo').textContent=ROM(S.i+1);
+ $('back').disabled=S.i===0;
+ let h='',kind='';
+ if(q.t==='s'){kind=`Testing ${L[q.l].n.toLowerCase()}`;h=`<h2>${esc(q.x)}</h2><p class="ask">How likely are you to go along with it?</p><div class="opts">${LS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
+ else if(q.t==='p'){kind='How you decide';h=`<h2>${esc(P[q.p])}</h2><p class="ask">How much is this like you?</p><div class="opts">${PS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
+ else if(q.t==='c'){kind='What you\'d do';const c=C[q.c];SHOWN=ORD[q.c];h=`<h2>${esc(c[0])}</h2><p class="ask">Pick the one closest to what you would really do.</p><div class="opts">${SHOWN.map((oi,k)=>opt(oi+1,c[1][oi][0],a===oi+1,k+1)).join('')}</div>`;$('hint').hidden=false}
+ else if(q.t==='w'||q.t==='v'){kind='How you see people';h=`<h2>${esc(q.t==='w'?W[q.w][0]:V[q.v])}</h2><p class="ask">How much do you agree?</p><div class="opts">${AS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
+ else if(q.t==='f'){kind='What moves you';const f=F[q.f];h=`<h2>${esc(f[0])}</h2><p class="ask">Pick the closer one, even if both fit.</p><div class="opts">${opt(1,f[1],a===1,'A')}${opt(2,f[2],a===2,'B')}</div>`;$('hint').hidden=true}
+ else if(q.t==='n'){const x=N[q.n];kind='Your feed';h=`<article class="post"><header><span class="av" aria-hidden="true">${esc(x[0][0].toUpperCase())}</span><span><b>@${esc(x[0])}</b><small>shared in a group chat</small></span></header><p>${esc(x[1])}</p></article><p class="ask">How much do you believe it?</p><div class="opts">${BS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
+ else if(q.t==='g'){const g=G[q.g];kind='In a team';h=`<h2>${esc(g[0])}</h2><p class="ask">Pick the one closest to what you would really do.</p><div class="opts">${g[1].map((o,k)=>opt(k+1,o[0],a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
+ else{const want=q.k==='want';kind=want?'What you chase':'What you fear losing';h=`<h2>${want?'Which would you chase hardest?':'Which would be hardest to lose?'}</h2><p class="ask">${want?'Go with your gut.':'Pick the one that stings most to imagine.'}</p><div class="opts">${D.map((d,k)=>opt(k+1,d.n,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=true}
+ $('qkind').textContent=kind;$('hint').textContent=q.t==='c'||q.t==='d'||q.t==='g'?'Keys 1 to 4 work too':'Keys 1 to 5 work too';
+ const part=PARTS[q.key];if(part)h=`<div class="part"><b>${part[0]}</b><span>${part[1]}</span></div>`+h;
+ $('qbody').innerHTML=`<div class="enter">${h}</div>`;
+ $('cap').innerHTML=q.t==='s'||q.t==='c'||q.t==='w'||q.t==='v'?`Ink spreads where a lever pulls. <b>Red</b> marks the last pull.`:q.t==='n'?'The feed leaves no ink. Only levers do.':q.t==='g'?'The room leaves no ink. Only levers do.':'Now the drives underneath the levers.';
+}
+let busy=false;
+function pick(v){
+ if(busy)return;busy=true;
+ const q=Q[S.i];S.a[S.i]=v;save();
+ const b=$('qbody').querySelector(`.opt[data-v="${v}"]`);$('qbody').querySelectorAll('.opt').forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});
+ INK.set(liveScores());if(q.t==='s'&&v>=3)INK.pulse(q.l);
+ setTimeout(()=>{busy=false;if(S.i<Q.length-1){S.i++;render()}else result()},340);
+}
+$('qbody').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o)pick(+o.dataset.v)});
+$('back').addEventListener('click',()=>{if(S.i>0){S.i--;render();save()}});
+addEventListener('keydown',e=>{if(S.stage!=='quiz')return;const n=+e.key,q=Q[S.i],max=q.t==='f'?2:q.t==='d'||q.t==='c'||q.t==='g'?4:5;if(n>=1&&n<=max)pick(q.t==='c'?SHOWN[n-1]+1:n)});
+const begin=m=>{S.mode=m;buildQ(m);S.i=0;S.a={};show('quiz');INK.set(L.map(()=>0));render();save();if(innerWidth<=900)$('quiz').scrollIntoView({behavior:'smooth'})};
+$('start').addEventListener('click',()=>begin('long'));$('startShort').addEventListener('click',()=>begin('short'));
+
+/* ---------- scoring ---------- */
+function score(){
+ const ls=L.map(()=>0);
+ Q.forEach((q,i)=>{if(q.t==='s')ls[q.l]+=(S.a[i]||3)-1});
+ const mx=levMax(),lev=ls.map((v,i)=>mx[i]?v/mx[i]:0);
+ let gain=0,nf=0;Q.forEach((q,i)=>{if(q.t==='f'){nf++;if(S.a[i]===1)gain++}});
+ const di=k=>D[(S.a[Q.findIndex(q=>q.t==='d'&&q.k===k)]||1)-1];
+ const pa=Q.findIndex(q=>q.t==='p'&&q.p===0),pb=Q.findIndex(q=>q.t==='p'&&q.p===1);
+ const fast=(((S.a[pa]||3)-1)+(5-(S.a[pb]||3)))/8;
+ return{lev,gain:nf?gain/nf:.5,want:di('want'),fear:di('fear'),fast,pull:lev.reduce((s,v)=>s+v,0)/lev.length};
+}
+function triad(R){
+ const idx=id=>L.findIndex(l=>l.id===id);
+ return T3.map(t=>{let s=t.lv.reduce((a,id)=>a+R.lev[idx(id)],0)/t.lv.length;
+  if(t.want&&R.want.id===t.want)s=Math.min(1,s+.15);
+  if(t.fast)s=s*.8+R.fast*.2;
+  return{...t,s}}).sort((a,b)=>b.s-a.s);
+}
+function hidden(){
+ const got={M:0,N:0,P:0},max={M:0,N:0,P:0},tac={},where={M:[],N:[],P:[],tac:[]};
+ Q.forEach((q,i)=>{const a=S.a[i];
+  if(q.t==='c'){const ops=C[q.c][1];['M','N','P'].forEach(k=>{const m=Math.max(...ops.map(o=>o[1][k]||0));if(m){max[k]+=m;where[k].push(i+1)}});
+   const o=ops[(a||1)-1];if(a){['M','N','P'].forEach(k=>got[k]+=o[1][k]||0);if(o[2])tac[o[2]]=(tac[o[2]]||0)+1}where.tac.push(i+1)}
+  if(q.t==='w'){const w=W[q.w],v=((a||3)-1)/4;Object.entries(w[1]).forEach(([k,x])=>{max[k]+=1;got[k]+=x>0?v:1-v;where[k].push(i+1)});if(w[2]&&v>.5){tac[w[2]]=(tac[w[2]]||0)+v}}});
+ const sc={};['M','N','P'].forEach(k=>sc[k]=max[k]?got[k]/max[k]:0);
+ const vi=Q.map((q,i)=>q.t==='v'?((S.a[i]||3)-1)/4:null).filter(v=>v!==null);
+ const ideal=vi.reduce((a,b)=>a+b,0)/vi.length;
+ const tacs=Object.entries(tac).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+ return{sc,core:(sc.M+sc.N+sc.P)/3,ideal,tacs,where,vplates:Q.map((q,i)=>q.t==='v'?i+1:0).filter(Boolean)};
+}
+const SPOT=['the top','the upper wings','the upper outer edge','the centre','the middle outer edge','the lower centre','the lower wings','the lower outer edge','the base'];
+function readBlot(R,ord){
+ const pct=v=>Math.round(v*100),top=ord.slice(0,3),low=ord.filter(i=>R.lev[i]<.25);const small=(low.length?low:ord.slice(-2)).slice(-3);
+ const dens=R.pull<.35?'sparse: mostly drops and thin ink, so few levers get a real grip on you':R.pull<.55?'medium: a few solid wings, the rest smaller, so some levers work and others barely register':'heavy: ink reaches most of the card, so many levers can get a grip on you';
+ const nm=i=>esc(L[i].n.toLowerCase());
+ return `<div class="readblot" id="r1"><h2>Reading your blot</h2>
+ <p>The card was drawn by your answers. Each of the nine levers has its own place on it, mirrored either side of the fold. The more a lever moved you, the bigger its wing and the further its ink splashed.</p>
+ <dl>
+ <dt>Red wings</dt><dd>Your three strongest levers: ${top.map(i=>`${nm(i)} at ${SPOT[i]} (<span class="num">${pct(R.lev[i])}</span>)`).join(', ')}.</dd>
+ <dt>Small drops</dt><dd>${(t=>t[0].toUpperCase()+t.slice(1))(small.map(i=>`${nm(i)} at ${SPOT[i]}`).join(', '))}. These barely moved you, so they stayed as drops.</dd>
+ <dt>Overall</dt><dd>Your blot is ${dens}.</dd>
+ </dl>
+ <p class="note">The black spine down the middle is the same for everyone. The second and third tests leave no ink, so the blot only shows what moves you.</p></div>`;
+}
+const band=v=>v<.3?'Low':v<.5?'Some':v<.7?'Marked':'High';
+const FORMAT={auth:'a fake expert or an official-looking source',herd:'a bandwagon: big numbers, trending, "everyone is sharing this"',urg:'emotional language and a countdown',rec:'something free that comes with a message attached',com:'a story that builds on what you already said you believe',like:'a messenger you like or who seems like you',uni:'us-versus-them, or a group to blame',kind:'an appeal on behalf of a victim',greed:'an offer that sounds too good to be true'};
+function feedData(R){
+ const m=[],n=[],got=[];
+ Q.forEach((q,i)=>{if(q.t!=='n')return;const v=((S.a[i]||3)-1)/4,x=N[q.n];if(x[2]){m.push(v);if(S.a[i]>=4)got.push(x[2])}else n.push(v)});
+ const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:.5,bm=avg(m),bn=avg(n),disc=Math.max(0,Math.min(1,(bn-bm+1)/2));
+ const label=disc>=.68?'Sharp':disc>=.56?'Fair':bm>.5?'Too trusting':bn<.4?'Doubts everything':'Blurred';
+ return{disc,bm,bn,got,label};
+}
+function feed(R,ord){
+ const FD=feedData(R),pct=v=>Math.round(v*100),lv=L[ord[0]];
+ const read={Sharp:'You believed the plain reports and doubted the manipulative posts. That gap is what protects you.',Fair:'You told the plain reports from the manipulative posts, but not by much. A busy day would close the gap.','Too trusting':'Manipulative posts got about as much belief from you as plain ones. Format, not content, decided.','Doubts everything':'You doubted the manipulative posts, and the plain reports too. Blanket doubt feels safe, but it is its own weak spot: when nothing is believed, the loudest voice wins.',Blurred:'The plain reports and the manipulative posts got similar belief. You are judging by mood more than by technique.'}[FD.label];
+ return `<h2 class="sec" id="r8">Your feed</h2>
+ <div class="feed"><div class="score"><span>Discernment</span><b class="num">${pct(FD.disc)}</b><em>${FD.label}</em></div>
+ <div><p class="lead">${read}</p><p>Given your levers, propaganda most likely reaches you as <b>${esc(FORMAT[lv.id])}</b>.</p></div></div>
+ ${FD.got.length?`<h3 class="sub">What got through</h3><div class="tech">${[...new Set(FD.got)].map(k=>`<div><h4>${TECH[k][0]}</h4><p>${TECH[k][1]}</p><p class="wire">${TECH[k][2]}</p></div>`).join('')}</div>`:`<p class="note">No manipulative post got more than "unsure" from you.</p>`}
+ <p class="note">Discernment is how much more you believe plain reports than manipulative posts, the measure used in misinformation research (Pennycook and Rand). 50 means no difference.</p>`;
+}
+function drill(){
+ const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ return `<h2 class="sec" id="r9">Train your eye</h2>
+ <p class="lead">Naming a technique before you meet it builds resistance to it. Six posts. Name the trick in each.</p>
+ <div class="drill">${DRILL.map((d,k)=>`<div class="dq" data-k="${k}"><p class="post sm">${esc(d[0])}</p><div class="dopts">${sh(d[2]).map(t=>`<button type="button" data-t="${t}">${TECH[t][0]}</button>`).join('')}</div><p class="why" aria-live="polite"></p></div>`).join('')}</div>
+ <p class="tally" id="tally" aria-live="polite"></p>`;
+}
+function roleData(R){
+ const c={drv:0,chk:0,con:0,str:0,voc:0};
+ Q.forEach((q,i)=>{if(q.t==='g'&&S.a[i])c[G[q.g][1][S.a[i]-1][1]]++});
+ c.chk+=(1-R.fast)*.6;
+ const order=Object.keys(c).sort((a,b)=>c[b]-c[a]);
+ const li=id=>R.lev[L.findIndex(l=>l.id===id)];
+ return{top:order[0],next:order[1],press:(li('herd')+li('uni'))/2,check:1-(li('auth')+li('urg'))/2};
+}
+function room(R){
+ const RD=roleData(R),r=ROLE[RD.top],r2=ROLE[RD.next],pct=v=>Math.round(v*100);
+ return `<h2 class="sec" id="r10">Your role in a team</h2>
+ <div class="role"><span>You tend to be</span><h3>${r.n}</h3><p class="lead">${r.does} Your second mode: ${r2.n.toLowerCase()}.</p>
+ <dl><dt>What you give a team</dt><dd>${r.gives}</dd><dt>Where it goes wrong</dt><dd>${r.risk}</dd><dt>Work that suits it</dt><dd>${r.fit}</dd><dt>You balance well with</dt><dd>${ROLE[r.pair].n.toLowerCase()}</dd></dl></div>
+ <div class="under two">
+ <div><h3>Group pressure on you</h3><div class="big">${band(RD.press)}</div><div class="meter m2"><i style="left:${pct(RD.press)}%"></i></div><p>${RD.press>=.5?'Social proof and unity both move you, so a room that agrees fast will carry you with it. Write your view down before the meeting.':'A room that agrees fast does not carry you easily. Say so when you see it happening; groups need that.'}</p></div>
+ <div><h3>As the check on a decision</h3><div class="big">${RD.check>=.6?'Strong':D.check>=.4?'Fair':'Weak'}</div><div class="meter m2"><i style="left:${pct(RD.check)}%"></i></div><p>${RD.check>=.6?'Authority and deadlines barely move you. You are a good final check on payments, approvals and anything urgent.':'Authority and deadlines move you, which is exactly how fraud reaches approvals. Pair with a second person on urgent requests.'}</p></div>
+ </div>
+ <p class="note">Team roles here are styles, drawn from what you said you would do. They are for knowing yourself and your team, not for hiring or screening anyone.</p>`;
+}
+
+function result(){
+ const R=score(),ord=[...R.lev.keys()].sort((a,b)=>R.lev[b]-R.lev[a]),t1=L[ord[0]],t2=L[ord[1]],TR=triad(R);S._tr=TR[0].n;
+ INK.set(R.lev,ord.slice(0,3));
+ const since=history(R);
+ const pct=v=>Math.round(v*100);
+ const focus=R.gain>.5?'gain':R.gain<.5?'safety':'balanced';
+ const frame=focus==='gain'?'as a chance to gain':focus==='safety'?'as a loss to avoid':'as both a gain and a loss you might suffer';
+ const speed=R.fast>=.5?'and ask for a quick answer while your first impression is still warm':'and bury you in detail, because careful people trust what looks thorough';
+ const pullW=R.pull<.35?'Hard to move':R.pull<.55?'Moderately movable':'Easy to move';
+ $('plateNo').textContent=ROM(Q.length);
+ $('cap').innerHTML=`Your blot. <b>Red</b>: ${ord.slice(0,3).map(i=>esc(L[i].n.toLowerCase())).join(', ')}.`;
+ $('result').innerHTML=`<div class="enter">
+ <h1 style="--len:${Math.max(5,t1.n.length)}"><small>Your strongest lever is</small>${esc(t1.n)}</h1>
+ <p class="lead">${esc(t1.how)}</p>
+ <p class="lead">Your second is ${esc(t2.n.toLowerCase())}. Overall: ${pullW.toLowerCase()}, <span class="num">${pct(R.pull)}</span> of 100.</p>
+ <div class="gist" id="r0" aria-label="The short version">
+ <div><span>Pulls you hardest</span><b>${esc(t1.n)}, then ${esc(t2.n.toLowerCase())}</b></div>
+ <div><span>Would get furthest with you</span><b>${esc(TR[0].n)}</b></div>
+ <div><span>In a team</span><b>${ROLE[roleData(R).top].n}</b></div>
+ <div><span>Against misinformation</span><b>${feedData(R).label}, ${Math.round(feedData(R).disc*100)} of 100</b></div>
+ <div><span>Stop and check when</span><b>you feel ${esc(R.want.n.toLowerCase())} and a deadline at once</b></div>
+ ${since?`<div><span>Since your last test</span><b>${since}</b></div>`:''}
+ </div>
+ ${readBlot(R,ord)}
+ <div class="work" id="r2"><h2>How someone would work you</h2>
+ <p>They would offer <b>${esc(R.want.bait)}</b>, frame it <b>${frame}</b>, lean on <b>${esc(t1.n.toLowerCase())}</b> and <b>${esc(t2.n.toLowerCase())}</b>, ${speed}. If that failed, the threat would be <b>${esc(R.fear.threat)}</b>.</p>
+ <p class="wire">Your tripwire: when you feel the pull of ${esc(R.want.n.toLowerCase())} and a clock at the same time, stop and verify.</p></div>
+ <h2 class="sec" id="r3">Who gets furthest with you</h2>
+ <div class="trio">${TR.map((t,k)=>`<div class="t${k===0?' first':''}"><h3>${esc(t.n)}</h3><span class="num">${pct(t.s)}</span><span class="rail"><i data-w="${pct(t.s)}"></i></span><p>${esc(t.how)}</p></div>`).join('')}</div>
+ <p class="note">This ranks the tactics research links to each Dark Triad trait against your own lever scores. It describes tactics, not people, and is not validated.</p>
+ <h2 class="sec" id="r4">All nine levers</h2>
+ <div class="bars">${ord.map((i,k)=>`<div class="row${k<3?' top3':''}"><span>${esc(L[i].n)}</span><span class="rail"><i data-w="${pct(R.lev[i])}"></i></span><span class="num">${pct(R.lev[i])}</span></div>`).join('')}</div>
+ <h2 class="sec" id="r5">Underneath the levers</h2>
+ <div class="under">
+ <div><h3>What moves you</h3><div class="big">${focus==='gain'?'Gains':focus==='safety'?'Threats':'Both'}</div>
+ <div class="meter"><i style="left:${pct(1-R.gain)}%"></i></div><div class="ends"><span>Gain</span><span>Safety</span></div>
+ <p>${focus==='gain'?'Offers framed as an opportunity feel right to you. That feeling of fit is itself persuasive.':focus==='safety'?'Warnings and losses feel right to you, so fake alerts are your soft spot.':'Both frames work on you, depending on the day.'}</p></div>
+ <div><h3>You chase</h3><div class="big">${esc(R.want.n)}</div><p>Bait aimed at you: ${esc(R.want.bait)}.</p></div>
+ <div><h3>You fear losing</h3><div class="big">${esc(R.fear.n)}</div><p>Threat aimed at you: ${esc(R.fear.threat)}.</p></div>
+ <div><h3>How you decide</h3><div class="big">${R.fast>=.5?'Fast':'Slow'}</div><p>${R.fast>=.5?'You run on first impressions. Most scam victims are caught in this fast mode.':'You check before acting. Your risk is detail-heavy cons that look like due diligence.'}</p></div>
+ </div>
+ <h2 class="sec" id="r6">Your top three, decoded</h2>
+ ${ord.slice(0,3).map(i=>{const l=L[i];return `<div class="dec"><h3>${esc(l.n)} <span class="num">${pct(R.lev[i])}/100</span></h3><dl>
+ <dt>How it works</dt><dd>${esc(l.how)}</dd>
+ <dt>How manipulators use it</dt><dd>${esc(l.dark)}</dd>
+ <dt>The pattern to spot</dt><dd>${esc(l.spot)}</dd>
+ <dt>Your defence</dt><dd class="wire">${esc(l.def)}</dd></dl></div>`}).join('')}
+ ${feed(R,ord)}${drill()}${room(R)}
+ ${(()=>{const H=hidden(),pct=v=>Math.round(v*100),top=H.tacs.slice(0,2),lev1=ord.slice(0,3).map(i=>L[i].id);
+  const mirror=top.map(t=>TAC[t]).filter(t=>t&&t[2]&&lev1.includes(t[2]));
+  const plates=a=>a.map(ROM).join(', ');
+  return `<div class="reveal" id="r7">
+ <h2>There were two more tests.</h2>
+ <p class="lead">Some of the questions were measuring you from the other side: how you move people, and how much of the Dark Triad you carry. They were mixed in because people answer more honestly when they don't know what is being scored.</p>
+ <h2 class="sec">How you move people</h2>
+ ${top.length?`<p class="lead">When you want something from someone, you reach first for <b>${esc(TAC[top[0]][0].toLowerCase())}</b>${top[1]?` and then <b>${esc(TAC[top[1]][0].toLowerCase())}</b>`:''}.</p>
+ <p class="lead">${mirror.length?`You pull ${esc(mirror.map(m=>m[1].toLowerCase()).join(' and '))}, and the same lever is among the ones that move you most. People often use the tactics they themselves respond to.`:`The levers you pull are not the ones that move you most, so the tactics you use on others won't warn you about the ones used on you.`}</p>`:`<p class="lead">Not enough answers to read your style.</p>`}
+ <h2 class="sec">Dark Triad tendencies</h2>
+ <div class="trio dt">${['M','N','P'].map(k=>`<div class="t"><h3>${TRAITS[k][0]}</h3><span class="num">${pct(H.sc[k])}<small> / 100 · ${band(H.sc[k])}</small></span><span class="rail"><i data-w="${pct(H.sc[k])}"></i></span><p>${TRAITS[k][1]}</p></div>`).join('')}
+ <div class="t first"><h3>Dark core</h3><span class="num">${pct(H.core)}<small> / 100 · ${band(H.core)}</small></span><span class="rail"><i data-w="${pct(H.core)}"></i></span><p>The average of the three. Most people score somewhere above zero: these are everyday personality traits, not disorders.</p></div></div>
+ ${H.ideal>=.7?`<p class="flag">Your answers to two honesty checks were unusually saintly. People who answer that way tend to describe themselves as better than they act, so read these scores as a floor.</p>`:''}
+ <p class="note">Scores are a percentage of the maximum possible on this test's own items, not a percentile against other people. This is not a diagnostic tool and has not been validated.</p>
+ <details class="plates"><summary>Which questions measured what</summary><p>Plate numbers. Machiavellianism ${plates(H.where.M)}; narcissism ${plates(H.where.N)}; psychopathy ${plates(H.where.P)}; tactics ${plates(H.where.tac)}; honesty checks ${plates(H.vplates)}.</p></details>
+ </div>`})()}
+ <h2 class="sec" id="r11">Bring it to your team</h2>
+ <p class="lead">Your team code carries your scores, never your answers. Share it only if you want to. The team map is built in the browser of whoever pastes the codes.</p>
+ <div class="code">
+ <label class="fl" for="tname">Your name on the map</label><input id="tname" maxlength="30" placeholder="Optional" autocomplete="off">
+ <label class="chk"><input type="checkbox" id="tdark"> Include my Dark Triad scores. The team only ever sees an average of three people or more.</label>
+ <label class="fl" for="tcode">Your team code</label><textarea id="tcode" readonly rows="3" spellcheck="false"></textarea>
+ <div class="acts sm"><button type="button" class="go" id="tcopy">Copy team code</button><button type="button" class="ghost" id="topen">Open the team map</button></div>
+ <p id="tcopied" aria-live="polite"></p>
+ </div>
+ <div class="acts"><button class="go" id="copy">Copy my result</button><button class="ghost" id="cardBtn">Make a share card</button><button class="ghost" id="again">Take it again</button><button class="ghost" id="why">See the science</button></div>
+ <figure class="share" id="share" hidden><img id="shareImg" alt="Your share card"><figcaption><a id="shareDl" download="which-lever-moves-you.png">Download the card</a> · or press and hold the image to save it. <span id="shareMsg" aria-live="polite"></span></figcaption></figure>
+ <p id="copied" aria-live="polite"></p></div>`;
+ show('result');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#result .rail i').forEach(i=>i.style.width=i.dataset.w+'%')));
+ $('again').onclick=()=>{forget();S.i=0;S.a={};show('intro');INK.sample();$('plateNo').textContent='I';$('cap').textContent='A sample blot. Yours is drawn by your answers.';scrollTo(0,0)};
+ $('why').onclick=()=>{$('sci').open=true;$('sci').scrollIntoView({behavior:'smooth'})};
+ $('copy').onclick=async()=>{const txt=`Architect Influence. Which lever moves me? Strongest: ${t1.n}, then ${t2.n}. Moved by ${focus==='gain'?'gains':focus==='safety'?'threats':'both gains and threats'}; I chase ${R.want.n.toLowerCase()} and fear losing ${R.fear.n.toLowerCase()}. ${TR[0].n} would get furthest with me. In a team I am ${ROLE[roleData(R).top].n.toLowerCase()}; against misinformation, ${feedData(R).label.toLowerCase()}. Tripwire: ${t1.def} (Architect Influence)`;
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied.'}catch(e){$('copied').textContent=txt}};
+ wireDrill();buildToc();save();
+ const base=summaryOf(R),upd=()=>{const o={...base,n:$('tname').value.trim().slice(0,30)};if(!$('tdark').checked)delete o.t;$('tcode').value=encode(o)};
+ $('tname').oninput=upd;$('tdark').onchange=upd;upd();
+ $('tcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('tcode').value);$('tcopied').textContent='Copied. Send it to whoever builds the team map.'}catch(e){$('tcode').select();$('tcopied').textContent='Select the code and copy it.'}};
+ $('topen').onclick=()=>openTeam($('tcode').value);
+ $('cardBtn').onclick=()=>shareCard(t1,base);
+ scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- codes, history, share card ---------- */
+function summaryOf(R){const H=hidden(),FD=feedData(R),RD=roleData(R);
+ return{v:1,m:S.mode,l:R.lev.map(x=>Math.round(x*100)),r:RD.top,r2:RD.next,d:Math.round(FD.disc*100),g:[...new Set(FD.got)],p:Math.round(RD.press*100),c:Math.round(RD.check*100),f:Math.round(R.fast*100),t:[H.sc.M,H.sc.N,H.sc.P].map(x=>Math.round(x*100))}}
+function encode(o){return 'AL1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decode(c){c=c.trim();if(!c.startsWith('AL1.'))return null;
+ try{let b=c.slice(4).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));
+  const n100=x=>Math.max(0,Math.min(100,Math.round(+x||0)));
+  if(!o||!Array.isArray(o.l)||o.l.length!==9||!ROLE[o.r])return null;
+  return{n:typeof o.n==='string'?o.n.slice(0,30):'',l:o.l.map(n100),r:o.r,r2:ROLE[o.r2]?o.r2:o.r,d:n100(o.d),g:Array.isArray(o.g)?o.g.filter(t=>TECH[t]):[],p:n100(o.p),c:n100(o.c),f:n100(o.f),t:Array.isArray(o.t)&&o.t.length===3?o.t.map(n100):null}}catch(e){return null}}
+function history(R){
+ const K='al-lever-hist',sig=Q.map((_,i)=>S.a[i]||0).join(''),now=R.lev.map(x=>Math.round(x*100));
+ let h=[];try{h=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+ const prev=[...h].reverse().find(e=>e.sig!==sig);
+ if(!h.some(e=>e.sig===sig)){h.push({ts:Date.now(),sig,l:now});h=h.slice(-12);try{localStorage.setItem(K,JSON.stringify(h))}catch(e){}}
+ if(!prev)return '';
+ const ch=now.map((v,i)=>[i,v-prev.l[i]]).filter(x=>Math.abs(x[1])>=8).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);
+ const when=new Date(prev.ts).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+ return ch.length?ch.map(([i,d])=>`${esc(L[i].n)} ${d>0?'+':'−'}${Math.abs(d)}`).join(', ')+` (vs ${when})`:`About the same as on ${when}`;
+}
+async function shareCard(t1,base){
+ try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#0c0a0a';x.fillRect(0,0,W,H);
+ const pw=470,ph=611,px=80,py=150;
+ x.save();x.translate(px+pw/2,py+ph/2);x.rotate(-.012);x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=40;x.shadowOffsetY=18;x.fillStyle='#e6dfd2';x.fillRect(-pw/2,-ph/2,pw,ph);x.shadowColor='transparent';
+ try{x.drawImage($('blot'),-pw/2,-ph/2,pw,ph)}catch(e){}x.restore();
+ const disp='"Big Shoulders Display","Arial Narrow",Arial,sans-serif',body='"Public Sans",system-ui,sans-serif';
+ x.fillStyle='#ebe4d8';x.font=`800 30px ${disp}`;x.fillText('ARCHITECT',80,90);x.fillStyle='#e2605a';x.fillText('LAB',80+x.measureText('ARCHITECT ').width,90);
+ x.fillStyle='#a99f97';x.font=`500 26px ${body}`;x.fillText('My strongest lever is',600,230);
+ let fs=130;x.font=`900 ${fs}px ${disp}`;while(x.measureText(t1.n.toUpperCase()).width>420&&fs>50){fs-=4;x.font=`900 ${fs}px ${disp}`}
+ x.fillStyle='#ebe4d8';x.fillText(t1.n.toUpperCase(),600,230+fs*.95);
+ const rows=[['In a team',ROLE[base.r].n],['Against misinformation',feedLabel(base.d)+', '+base.d+' of 100'],['Who gets furthest with me',S._tr||'']];
+ let y=230+fs+110;rows.forEach(([a,b])=>{if(!b)return;x.fillStyle='#a99f97';x.font=`500 22px ${body}`;x.fillText(a,600,y);x.fillStyle='#ebe4d8';x.font=`700 30px ${body}`;wrap(x,b,600,y+40,400,36);y+=120});
+ x.fillStyle='#9e1b26';x.fillRect(80,860,920,6);
+ x.fillStyle='#ebe4d8';x.font=`900 86px ${disp}`;x.fillText('ARCHITECT',80,990);x.fillStyle='#e2605a';x.fillText('INFLUENCE',80,1080);x.fillStyle='#ebe4d8';
+ x.fillStyle='#a99f97';x.font=`500 26px ${body}`;x.fillText('Which lever moves you? The levers manipulators pull, the propaganda',80,1160);x.fillText('that gets past you, and your role in a team.',80,1196);
+ x.fillStyle='#7a706a';x.font=`500 22px ${body}`;x.fillText('Architect Lab · designed by Maria Mouratidou',80,1280);
+ const url=c.toDataURL('image/png');$('shareImg').src=url;$('shareDl').href=url;
+ $('shareDl').onclick=e=>{if(DL){e.preventDefault();c.toBlob(b=>saveFile('which-lever-moves-you.png',b,null,$('shareMsg')))}};$('share').hidden=false;$('share').scrollIntoView({behavior:'smooth',block:'center'});
+}
+let DL;try{DL=window.claude&&window.claude.use?window.claude.use('downloads'):null}catch(e){DL=null}
+async function saveFile(name,data,ev,msgEl){
+ let dl=null;try{dl=DL?await DL:null}catch(e){}
+ if(!dl)return false;
+ ev&&ev.preventDefault();
+ try{await dl.save({filename:name,data});if(msgEl)msgEl.textContent='Saved.'}catch(e){if(msgEl)msgEl.textContent=e&&e.code==='declined'?'Not saved.':'Saving is not available here. Press and hold the image instead.'}
+ return true}
+function wrap(x,t,X,Y,maxW,lh){const w=t.split(' ');let line='';for(const k of w){const tr=line?line+' '+k:k;if(x.measureText(tr).width>maxW&&line){x.fillText(line,X,Y);Y+=lh;line=k}else line=tr}x.fillText(line,X,Y)}
+const feedLabel=d=>d>=68?'Sharp':d>=56?'Fair':'Needs training';
+
+/* ---------- team map ---------- */
+const MISS={drv:'No one naturally pushes this team to a decision. Expect drift; give each decision an owner and a date.',chk:'No one naturally checks claims before the team acts. This is the gap fraud uses. Name a second check for urgent requests and money.',con:'No one naturally holds the group together. Quiet people will stop speaking up; ask for their view first.',str:'No one naturally plans who has to agree. Good ideas will stall at the next level up.',voc:'No one naturally speaks for the team. Its work will be undersold outside it.'};
+let prevStage='intro';
+function openTeam(code){if(S.stage!=='team')prevStage=S.stage;show('team');$('plateNo').textContent='TEAM';$('cap').textContent='Your team\'s blot appears here.';
+ if(code&&!$('codes').value.includes(code))$('codes').value=($('codes').value.trim()+'\n'+code).trim();scrollTo(0,0)}
+function sampleCodes(){const P=[['Anna','chk','drv',[78,40,72,35,50,48,44,30,22],74,['fake'],40,52],['Nikos','drv','voc',[70,62,80,44,38,56,60,41,35],49,['crowd','emo'],62,30],['Eleni','con','chk',[52,74,40,70,66,72,78,64,28],57,['crowd'],76,58],['Jonas','str','chk',[30,35,28,40,44,38,36,26,30],71,[],34,81],['Sofia','voc','con',[64,70,58,52,50,80,74,46,40],52,['emo','consp'],72,44],['Marco','drv','str',[74,48,82,30,36,44,52,24,46],61,['fake'],48,35]];
+ return P.map(([n,r,r2,l,d,g,p,c],k)=>encode({v:1,n,r,r2,l,d,g,p,c,f:50,t:k<4?[40+k*7,35+k*5,22+k*6]:undefined}))}
+function teamMap(ms,anon){
+ const n=ms.length,pct=v=>Math.round(v),nm=(m,i)=>anon||!m.n?`Person ${i+1}`:esc(m.n);
+ const avg=f=>ms.reduce((s,m)=>s+f(m),0)/n;
+ const lev=L.map((_,i)=>avg(m=>m.l[i])/100),ord=[...lev.keys()].sort((a,b)=>lev[b]-lev[a]),top=L[ord[0]];
+ INK.set(lev,ord.slice(0,3));$('cap').innerHTML=`Your team's blot. <b>Red</b>: ${ord.slice(0,3).map(i=>esc(L[i].n.toLowerCase())).join(', ')}.`;
+ const rc={};Object.keys(ROLE).forEach(k=>rc[k]=ms.map((m,i)=>({m,i})).filter(o=>o.m.r===k));
+ const missing=Object.keys(ROLE).filter(k=>!rc[k].length),maxr=Math.max(...Object.values(rc).map(a=>a.length));
+ const disc=avg(m=>m.d),check=avg(m=>m.c),pressed=ms.filter(m=>m.p>=50).length;
+ const exposed=ms.map((m,i)=>({m,i})).filter(o=>o.m.l[ord[0]]>=65);
+ const tech={};ms.forEach(m=>m.g.forEach(t=>tech[t]=(tech[t]||0)+1));const tl=Object.entries(tech).sort((a,b)=>b[1]-a[1]);
+ const by=ms.map((m,i)=>({m,i})).sort((a,b)=>b.m.c-a.m.c),pairs=[];
+ for(let k=0;k<Math.floor(n/2);k++){const a=by[k],b=by[n-1-k];if(a.m.c-b.m.c>=10)pairs.push([a,b])}
+ const dm=ms.filter(m=>m.t);
+ const chk=check>=60?'Strong':check>=40?'Fair':'Weak';
+ const drillT=(tl.length?tl.map(e=>e[0]):['emo','fake']).slice(0,2);
+ return `<div class="tm">
+ <div class="stats"><div><span>People</span><b class="num">${n}</b></div><div><span>Shared lever</span><b>${esc(top.n)}</b></div><div><span>Discernment</span><b class="num">${pct(disc)}</b></div><div><span>As a check</span><b>${chk}</b></div></div>
+ ${n<3?'<p class="flag">With fewer than three people the map says more about individuals than about a team. Add more codes.</p>':''}
+ <h2 class="sec">The shared blind spot</h2>
+ <p class="lead">${esc(top.n)} moves this team most, at an average of <span class="num">${pct(lev[ord[0]]*100)}</span>. ${esc(top.dark)}</p>
+ <dl class="kv"><dt>What the attack looks like</dt><dd>${esc(top.spot)}</dd><dt>Team rule</dt><dd class="wire">${esc(top.def)}</dd><dt>Most exposed</dt><dd>${exposed.length?(anon?`${exposed.length} of ${n} people`:exposed.map(o=>nm(o.m,o.i)).join(', ')):'No one strongly'}</dd></dl>
+ <h2 class="sec">All nine levers, as a team</h2>
+ <div class="spread">${ord.map((i,k)=>`<div class="row${k<3?' top3':''}"><span>${esc(L[i].n)}</span><span class="rail"><i style="width:${pct(lev[i]*100)}%"></i>${ms.map(m=>`<em style="left:${m.l[i]}%"></em>`).join('')}</span><span class="num">${pct(lev[i]*100)}</span></div>`).join('')}</div>
+ <p class="note">The bar is the team average. Each dot is one person, so a wide spread means people will disagree about what feels suspicious.</p>
+ <h2 class="sec">Role mix</h2>
+ <div class="roles">${Object.keys(ROLE).map(k=>`<div class="rr${rc[k].length?'':' gap'}"><span class="rn">${ROLE[k].n}</span><span class="rail"><i style="width:${maxr?rc[k].length/maxr*100:0}%"></i></span><span class="num">${rc[k].length}</span><small>${rc[k].length?(anon?'':rc[k].map(o=>nm(o.m,o.i)).join(', ')):'Gap'}</small></div>`).join('')}</div>
+ ${missing.map(k=>`<p class="gapnote"><b>${ROLE[k].n}:</b> ${MISS[k]}</p>`).join('')}
+ <h2 class="sec">Pressure and checks</h2>
+ <p class="lead">${pressed} of ${n} ${pressed===1?'person feels':'people feel'} group pressure strongly. ${pressed>n/2?'A room that agrees fast will carry most of this team with it. Collect views in writing before the meeting.':'Most of this team resists a fast consensus, which helps when someone needs to say no.'}</p>
+ ${pairs.length?`<h3 class="sub">Check-pairs for urgent requests</h3><ul class="pairs">${pairs.map(([a,b])=>`<li><b>${nm(a.m,a.i)}</b> checks <b>${nm(b.m,b.i)}</b> <span class="num">${a.m.c} / ${b.m.c}</span></li>`).join('')}</ul><p class="note">Pairs the people least moved by authority and deadlines with the people most moved by them, for payments, password resets and anything marked urgent.</p>`:''}
+ <h2 class="sec">The team's feed</h2>
+ <p class="lead">Average discernment <span class="num">${pct(disc)}</span> of 100: ${disc>=68?'sharp':disc>=56?'fair':'this team needs training'}. ${tl.length?`The techniques that got through most: ${tl.slice(0,3).map(([t,c])=>`<b>${TECH[t][0].toLowerCase()}</b> (${c})`).join(', ')}.`:'No technique got through to anyone.'}</p>
+ ${dm.length>=3?`<h2 class="sec">Dark Triad, team average</h2><p class="lead">Machiavellianism <span class="num">${pct(dm.reduce((s,m)=>s+m.t[0],0)/dm.length)}</span>, narcissism <span class="num">${pct(dm.reduce((s,m)=>s+m.t[1],0)/dm.length)}</span>, psychopathy <span class="num">${pct(dm.reduce((s,m)=>s+m.t[2],0)/dm.length)}</span>, from the ${dm.length} people who chose to share them.</p><p class="note">Shown only as an average of three or more, never per person. Everyday traits, not disorders, and not for judging anyone.</p>`:''}
+ <h2 class="sec">A 45-minute session for this team</h2>
+ <ol class="plan">
+ <li><span class="num">00–05</span><div><b>Open</b>Show the team blot. Ask: what do you think it says about us?</div></li>
+ <li><span class="num">05–15</span><div><b>The shared lever: ${esc(top.n.toLowerCase())}</b>Read this out and ask who would comply, honestly: "${esc(top.q[0])}"</div></li>
+ <li><span class="num">15–25</span><div><b>Drill</b>Train on ${drillT.map(t=>TECH[t][0].toLowerCase()).join(' and ')}. ${drillT.map(t=>TECH[t][2]).join(' ')}</div></li>
+ <li><span class="num">25–35</span><div><b>Roles</b>${missing.length?`Decide who covers the gap: ${missing.map(k=>ROLE[k].n.toLowerCase()).join(', ')}.`:'Every role is covered. Ask who feels overloaded in theirs.'}</div></li>
+ <li><span class="num">35–45</span><div><b>Agree two rules</b>One for the shared lever ("${esc(top.def)}"), and the check-pairs for urgent requests.</div></li>
+ </ol>
+ <div class="acts sm"><button type="button" class="go" id="tprint">Print or save as PDF</button><button type="button" class="ghost" id="tdl">Download summary</button><button type="button" class="ghost" id="tcopysum">Copy summary</button></div>
+ <p id="tsum" aria-live="polite"></p>
+ <p class="note">Team maps describe tendencies people reported about themselves. Use them to train and to talk, not to hire, rank or screen anyone.</p>
+ </div>`;
+}
+function buildTeam(codes){
+ const seen=new Set(),ms=[];let bad=0;
+ codes.split(/\s+/).filter(Boolean).forEach(c=>{if(seen.has(c))return;seen.add(c);const m=decode(c);m?ms.push(m):bad++});
+ if(ms.length<2){$('terr').textContent=ms.length?'Add at least one more code.':'No team codes found. They start with AL1.';$('tmap').innerHTML='';return}
+ $('terr').textContent=bad?`${bad} line${bad>1?'s were':' was'} not a team code and ${bad>1?'were':'was'} skipped.`:'';
+ $('tmap').innerHTML=teamMap(ms,$('anon').checked);
+ $('tprint').onclick=()=>{try{print()}catch(e){}};
+ $('tdl').onclick=async e=>{const t='# Team map\n\n'+$('tmap').innerText.replace(/\n{2,}/g,'\n\n');
+  const ok=await saveFile('team-map.md',t,e,$('tsum'));if(!ok){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/markdown'}));a.download='team-map.md';a.click()}};
+ $('tcopysum').onclick=async()=>{const t=$('tmap').innerText.split('\n').filter(Boolean).slice(0,40).join('\n');try{await navigator.clipboard.writeText(t);$('tsum').textContent='Copied.'}catch(e){$('tsum').textContent='Select the map and copy it.'}};
+ $('tmap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('build').onclick=()=>buildTeam($('codes').value);
+$('anon').onchange=()=>{if($('tmap').innerHTML)buildTeam($('codes').value)};
+$('sampleTeam').onclick=()=>{$('codes').value=sampleCodes().join('\n');buildTeam($('codes').value)};
+$('backTest').onclick=()=>{if(prevStage==='result'&&Object.keys(S.a).length){result()}else{show(prevStage==='quiz'?'quiz':'intro');INK.sample();$('plateNo').textContent='I';$('cap').textContent='A sample blot. Yours is drawn by your answers.'}};
+$('teamlink').onclick=()=>openTeam();$('orgTeam').onclick=()=>openTeam();
+
+INK.sample();
+const start=d=>{if(d&&d.a){S=Object.assign(S,d);buildQ(S.mode||'long');if(S.stage==='quiz'){show('quiz');INK.set(liveScores());render()}else if(S.stage==='result'){result()}}};
+try{window.claude?.hot?.snapshot(()=>S)}catch(e){}
+const resume=d=>{if(d&&d.a&&Object.keys(d.a).length)return start(d);const L0=load();if(L0&&L0.a&&Object.keys(L0.a).length){if(L0.stage==='result')return start(L0);offerResume(L0)}};
+function offerResume(d){const n=Object.keys(d.a).length;const box=document.createElement('p');box.className='resume';const tot=MODES[d.mode||'long'].split(' ').length;box.innerHTML=`You answered <span class="num">${n}</span> of ${tot} last time. <button type="button" id="cont">Carry on</button>`;$('start').before(box);
+ $('cont').onclick=()=>{S.mode=d.mode||'long';buildQ(S.mode);S.a=d.a;const nx=Q.findIndex((_,k)=>!d.a[k]);S.i=nx<0?Q.length-1:nx;box.remove();show('quiz');INK.set(liveScores());render()};
+ ['start','startShort'].forEach(id=>$(id).addEventListener('click',()=>{box.remove()},{once:true}))}
+window.claude?.hot?.ready?window.claude.hot.ready(resume):resume(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
