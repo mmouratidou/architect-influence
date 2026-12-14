@@ -13,9 +13,17 @@
 <meta name="theme-color" content="#0c0a0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0a0a'/%3E%3Ccircle cx='11' cy='16' r='6' fill='%239e1b26'/%3E%3Ccircle cx='21' cy='16' r='6' fill='%239e1b26'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Architect Influence","url":"https://influence.architectlab.app/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"author":{"@type":"Person","name":"Maria Mouratidou"},"publisher":{"@type":"Organization","name":"Architect Lab"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/big-shoulders-display-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/big-shoulders-display-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/big-shoulders-display-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/big-shoulders-display-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/public-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/public-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/public-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/public-sans-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+</style>
 <style>
 :root{
  color-scheme:dark;
@@ -75,6 +83,24 @@ b,strong{font-weight:600}
 section[hidden]{display:none!important}
 .enter{animation:enter .7s var(--ease) both}
 @keyframes enter{from{opacity:0;filter:blur(6px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
+
+
+.after{margin-top:34px}.pq{margin:16px 0 20px}.pq .dopts{margin-top:8px}
+.pq .dopts button.on{background:#e05a55;border-color:#e05a55;color:#140808}
+.after .feed{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
+@media(hover:none){#hint{display:none}}
+details.fold{border-top:1px solid #2a2626;margin:0}
+details.fold>summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;display:grid;gap:4px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:'+';position:absolute;right:4px;top:22px;font:600 26px/1 var(--mono);color:#e05a55}
+details.fold[open]>summary::after{content:'−'}
+details.fold .ft{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:.01em;color:#efe8dc}
+details.fold .fs{color:#a39b92;font-size:15px}
+details.fold>summary:hover .ft{color:#fff}
+details.fold>summary:focus-visible{outline:2px solid #e05a55;outline-offset:4px}
+details.fold .fh{display:none}
+details.fold[open]{padding-bottom:28px}
+details.fold:last-of-type{border-bottom:1px solid #2a2626}
 </style>
 </head>
 <body>
@@ -120,10 +146,10 @@ section[hidden]{display:none!important}
 <p class="first">Every scam, sales pitch and manipulator pulls the same few psychological levers. This test shows which ones work on you, and the drive, desire and fear they would hook into.</p>
 <p>Answer honestly. The point is to see your own pattern before someone else does. Your answers add ink to the card.</p>
 <div class="modes">
-<button class="go" id="start">Full test <small>67 questions · 12 min</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
-<button class="ghost quick" id="startShort">Quick version <small>32 questions · 5 min</small></button>
+<button class="go" id="start">Full test <small>76 questions · 14 min</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+<button class="ghost quick" id="startShort">Quick version <small>45 questions · 7 min</small></button>
 </div>
-<p class="facts-line">The full test asks each lever three ways and gives steadier scores.</p>
+<p class="facts-line">The full test reads each lever from three scenes, the quick one from two. Both mix in ordinary requests to check you react to the request, not only the lever.</p>
 <ul class="gets">
 <li><span class="num">01</span><b>What moves you</b>The levers, drives and fears a manipulator would hook into.</li>
 <li><span class="num">02</span><b>How you move others</b>A hidden second test of your own tactics.</li>
@@ -477,23 +503,23 @@ body[data-stage=result] .card figcaption{display:none}
 <script>
 {
 const L=[
-{id:'auth',n:'Authority',how:'You hand your judgment to whoever looks entitled to it: a title, a uniform, a logo, a confident voice.',dark:'Fake authority is fast to build. Borrowed titles, an official tone and a deadline "from above" are classic hard-tactic openers.',spot:'Credentials you cannot check, pressure to act before you verify, "keep this confidential".',def:'Verify through a channel you choose, never the one they gave you.',
+{id:'auth',n:'Authority',how:'You hand your judgment to whoever looks entitled to it: a title, a uniform, a logo, a confident voice.',dark:'Fake authority is fast to build. Borrowed titles, an official tone and a deadline "from above" are classic hard-tactic openers.',spot:'Credentials you cannot check, pressure to act before you verify, "keep this confidential".',def:'Verify through a channel you choose, never the one they gave you.',ok:'Your bank\'s own app asks you to update it from the official app store.',
  q:['An email signed by your bank\'s fraud team asks you to read back a code they just texted you.','A man in a high-visibility vest says he is from the building company and needs you to let him into the server room.','A caller with a calm, official voice says he is from the tax office and you owe a fine that has to be settled today.']},
-{id:'herd',n:'Social proof',how:'When unsure, you copy what other people seem to be doing.',dark:'Fake reviews, sock-puppet accounts and "everyone on your team already signed" manufacture a crowd that does not exist.',spot:'Numbers you cannot audit, a crowd that appeared overnight, consensus from strangers.',def:'Ask who exactly these people are, and whether you would do it alone.',
+{id:'herd',n:'Social proof',how:'When unsure, you copy what other people seem to be doing.',dark:'Fake reviews, sock-puppet accounts and "everyone on your team already signed" manufacture a crowd that does not exist.',spot:'Numbers you cannot audit, a crowd that appeared overnight, consensus from strangers.',def:'Ask who exactly these people are, and whether you would do it alone.',ok:'You need a dentist. Three friends whose judgment you trust all recommend the same one.',
  q:['A new app has two million downloads and your feed is full of it. It asks for access to all your contacts.','Everyone in a group chat is chipping in €20 for a cause you know little about.','A restaurant has a queue out the door and a perfect rating. The one next door is empty, cheaper and just as close.']},
-{id:'urg',n:'Urgency',how:'A closing window switches off slow thinking. Losses feel bigger than gains, so "lose it in 30 minutes" beats "gain it".',dark:'Countdowns are the scammer\'s most common tool. In one study, people high in narcissism and psychopathy were themselves more moved by scarcity.',spot:'Timers, "only today", threats of lockout, a decision demanded in minutes.',def:'Real deadlines survive a pause. Take one, even ten minutes.',
+{id:'urg',n:'Urgency',how:'A closing window switches off slow thinking. Losses feel bigger than gains, so "lose it in 30 minutes" beats "gain it".',dark:'Countdowns are the scammer\'s most common tool. In one study, people high in narcissism and psychopathy were themselves more moved by scarcity.',spot:'Timers, "only today", threats of lockout, a decision demanded in minutes.',def:'Real deadlines survive a pause. Take one, even ten minutes.',ok:'Your airline\'s app says boarding at your gate closes in 20 minutes.',
  q:['A text says your account will be locked in 30 minutes unless you confirm your details.','A booking site says only two rooms are left at this price and nine people are looking.','A flight you are watching shows "3 seats left at this price" and a timer counting down from 9 minutes.']},
-{id:'rec',n:'Reciprocity',how:'A gift, favour or concession creates a felt debt you want to clear.',dark:'Machiavellian operators give first on purpose: an unasked favour, or a "concession" from a price that was never real.',spot:'Unrequested gifts, a favour followed by a bigger ask, "after everything I did for you".',def:'Accept the gift, decline the debt. A favour you did not ask for buys nothing.',
+{id:'rec',n:'Reciprocity',how:'A gift, favour or concession creates a felt debt you want to clear.',dark:'Machiavellian operators give first on purpose: an unasked favour, or a "concession" from a price that was never real.',spot:'Unrequested gifts, a favour followed by a bigger ask, "after everything I did for you".',def:'Accept the gift, decline the debt. A favour you did not ask for buys nothing.',ok:'A neighbour who fed your cat while you were away asks you to water their plants next week.',
  q:['A stranger at a market ties a "free" bracelet on your wrist, then asks for a small donation.','A colleague covered your shift last week. Today they ask you to sign off a form you have not read.','A stranger at the station helps carry your bags up the stairs, then asks you to sign a petition and give a donation.']},
-{id:'com',n:'Commitment',how:'Once you have said yes or invested, you act to stay consistent with it.',dark:'Foot in the door: a small yes, then bigger ones. Sunk costs are kept alive deliberately, and so is the identity you just claimed.',spot:'Asks that keep growing, "but you already agreed", free trials that hold your data hostage.',def:'Judge every request as if it were the first one.',
+{id:'com',n:'Commitment',how:'Once you have said yes or invested, you act to stay consistent with it.',dark:'Foot in the door: a small yes, then bigger ones. Sunk costs are kept alive deliberately, and so is the identity you just claimed.',spot:'Asks that keep growing, "but you already agreed", free trials that hold your data hostage.',def:'Judge every request as if it were the first one.',ok:'You agreed to help a friend move house on Saturday. On Friday they text to confirm the time.',
  q:['You did a free trial. Now it asks you to pay to keep the work you saved there.','You did someone a small favour. The same person now asks for a much bigger one.','You started a free trial last month. Cancelling takes five steps and a phone call, so it keeps charging you.']},
-{id:'like',n:'Liking',how:'You say yes more easily to people you like, people like you, and people who praise you.',dark:'Narcissism and Machiavellianism go with soft tactics: charm, compliments, mirroring your style until you feel understood.',spot:'Instant rapport, flattery attached to a request, a stranger suspiciously similar to you.',def:'Separate the person from the offer: would I say yes to someone I dislike?',
+{id:'like',n:'Liking',how:'You say yes more easily to people you like, people like you, and people who praise you.',dark:'Narcissism and Machiavellianism go with soft tactics: charm, compliments, mirroring your style until you feel understood.',spot:'Instant rapport, flattery attached to a request, a stranger suspiciously similar to you.',def:'Separate the person from the offer: would I say yes to someone I dislike?',ok:'A colleague you get on well with asks you to look over their slides before tomorrow\'s meeting.',
  q:['Someone charming you just met praises your work and asks you to introduce them to your boss.','A creator you follow and like recommends an investment app with a sign-up bonus.','A charming salesperson from your home town, with your taste in music, recommends the more expensive model.']},
-{id:'uni',n:'Unity',how:'Shared identity, "one of us", turns persuasion into loyalty.',dark:'Affinity fraud spreads through churches, diasporas, alumni groups and fan communities, because members vouch for each other.',spot:'"As a fellow…", insider language, us-versus-them framing, guilt about betraying the group.',def:'Belonging is not evidence. Check the claim, not the badge.',
+{id:'uni',n:'Unity',how:'Shared identity, "one of us", turns persuasion into loyalty.',dark:'Affinity fraud spreads through churches, diasporas, alumni groups and fan communities, because members vouch for each other.',spot:'"As a fellow…", insider language, us-versus-them framing, guilt about betraying the group.',def:'Belonging is not evidence. Check the claim, not the badge.',ok:'Your university\'s alumni office, on its official website, invites you to mentor a first-year student.',
  q:['A message from "a fellow student at your university" asks you to fill in a form with your student login.','Someone in an online group for your hobby asks members to test their new app on their phones.','An alumnus of your university you have never met asks you to invest in his start-up, "because we look after our own".']},
-{id:'kind',n:'Kindness',how:'You want to help, and refusing feels rude or cruel.',dark:'Tailgating, "I forgot my badge", fake emergencies. Your decency is the exploit, as Stajano and Wilson found in hundreds of real cons.',spot:'A sympathetic story plus a small rule-break, a request that makes saying no feel heartless.',def:'Help without breaking the rule: offer to call security, the venue or the person directly.',
+{id:'kind',n:'Kindness',how:'You want to help, and refusing feels rude or cruel.',dark:'Tailgating, "I forgot my badge", fake emergencies. Your decency is the exploit, as Stajano and Wilson found in hundreds of real cons.',spot:'A sympathetic story plus a small rule-break, a request that makes saying no feel heartless.',def:'Help without breaking the rule: offer to call security, the venue or the person directly.',ok:'An elderly man at the bus stop asks which bus goes to the hospital.',
  q:['A stranger with full hands at your office door says they forgot their badge and asks you to let them in.','A message from a "friend\'s new number" says their phone broke and they need €50 for a taxi home.','A message from an unknown number says a child needs surgery and asks for a small donation by bank transfer.']},
-{id:'greed',n:'Need & greed',how:'A big prize or a pressing need narrows attention onto the reward and off the risk.',dark:'Investment, advance-fee and job scams inflate the prize, because the bigger it is, the less people check.',spot:'Returns that beat the market, prices too low, pay too high, "no experience needed".',def:'Ask why they are offering this to you, and what they get out of it.',
+{id:'greed',n:'Need & greed',how:'A big prize or a pressing need narrows attention onto the reward and off the risk.',dark:'Investment, advance-fee and job scams inflate the prize, because the bigger it is, the less people check.',spot:'Returns that beat the market, prices too low, pay too high, "no experience needed".',def:'Ask why they are offering this to you, and what they get out of it.',ok:'Your bank raises the rate on its standard savings account slightly and explains it on its own website.',
  q:['A site sells a new laptop at 70% off if you pay by bank transfer.','A recruiter offers a remote job at double the usual pay, starting tomorrow, no interview.','A friend of a friend runs a crypto scheme that has "paid 4% a week for a year". You can start with €200.']}
 ];
 const F=[
@@ -572,15 +598,15 @@ const DRILL=[
 ['"Everyone in your neighbourhood has already signed. Don\'t be the last."','crowd',['crowd','dich','consp','fake']],
 ['"Crime is up and we all know which people are to blame."','scape',['scape','adhom','emo','consp']],
 ['"Terrifying footage shows what is coming for your town next."','emo',['emo','consp','fake','crowd']]];
-const MODES={short:'s0 c0 s1 w0 s2 c2 s3 f0 s4 w2 s5 c4 v0 s6 f1 s7 c6 w4 s8 d0 d1 p0 p1 n0 n1 n2 n3 n4 n5 g0 g1 g2',
-long:'s0 s1 c0 s2 w0 s3 c1 s4 f0 s5 w1 s6 c2 s7 v0 s8 c3 f1 t0 w2 t1 c4 t2 w3 t3 c5 f2 t4 v1 t5 c6 t6 w4 t7 c7 t8 w5 f3 u0 u1 u2 u3 u4 u5 u6 u7 u8 d0 d1 p0 p1 n0 n1 n2 n3 n4 n5 n6 n7 n8 n9 g0 g1 g2 g3 g4 g5'};
+const MODES={short:'s0 o3 c0 s1 t4 w0 s2 o7 c2 t0 s3 f0 t5 s4 o2 w2 t1 s5 c4 t6 v0 o5 s6 t2 f1 s7 t8 c6 o0 w4 t3 s8 t7 d0 d1 p0 p1 n0 n1 n2 n3 n4 n5 g0 g1',
+long:'s0 o4 s1 c0 s2 o8 w0 s3 c1 s4 o1 f0 s5 w1 s6 o6 c2 s7 v0 s8 o0 c3 f1 t0 w2 t1 o3 c4 t2 w3 t3 o7 c5 f2 t4 v1 t5 o2 c6 t6 w4 t7 o5 c7 t8 w5 f3 u0 u1 u2 u3 u4 u5 u6 u7 u8 d0 d1 p0 p1 n0 n1 n2 n3 n4 n5 n6 n7 n8 n9 g0 g1 g2 g3 g4 g5'};
 const PARTS={s0:['Part I · The levers','Everyday scenes. Answer with what you would really do, not what you should do.'],n0:['Part II · The feed','Now ten posts from a group chat. Rate how much you believe each one, the way you would if you were scrolling.'],
 g0:['Part III · The room','Last part: you, inside a team. Pick what you would really do.']};
 let Q=[];
 function buildQ(m){Q=MODES[m].split(' ').map(k=>{const n=+k.slice(1);const o=mk(k,n);o.key=k;return o});
  $('ticks').innerHTML=Q.map(()=>'<i></i>').join('');$('ticks').style.gridTemplateColumns=`repeat(${Q.length},minmax(0,1fr))`}
 function mk(k,n){switch(k[0]){
- case's':return{t:'s',l:n,x:L[n].q[0]};case't':return{t:'s',l:n,x:L[n].q[1]};case'u':return{t:'s',l:n,x:L[n].q[2]};
+ case's':return{t:'s',l:n,x:L[n].q[0]};case't':return{t:'s',l:n,x:L[n].q[1]};case'u':return{t:'s',l:n,x:L[n].q[2]};case'o':return{t:'o',l:n,x:L[n].ok};
  case'n':return{t:'n',n};case'g':return{t:'g',g:n};
  case'c':return{t:'c',c:n};case'w':return{t:'w',w:n};case'v':return{t:'v',v:n};
  case'f':return{t:'f',f:n};case'd':return{t:'d',k:n?'fear':'want'};default:return{t:'p',p:n}}}
@@ -670,20 +696,29 @@ const INK=(()=>{
 })();
 
 /* ---------- quiz ---------- */
-function levMax(){const m=L.map(()=>0);Q.forEach(q=>{if(q.t==='s')m[q.l]+=4});return m}
-function liveScores(){const ls=L.map(()=>0),m=levMax();Q.forEach((q,i)=>{if(q.t==='s'&&S.a[i])ls[q.l]+=S.a[i]-1});return ls.map((v,i)=>m[i]?v/m[i]:0)}
+function levMax(){const m=L.map(()=>0);Q.forEach((q,i)=>{if(q.t==='s'&&S.a[i])m[q.l]+=4});return m}
+function liveScores(){const ls=L.map(()=>0),m=levMax();/* answered only */Q.forEach((q,i)=>{if(q.t==='s'&&S.a[i])ls[q.l]+=S.a[i]-1});return ls.map((v,i)=>m[i]?v/m[i]:0)}
 function show(id){['intro','quiz','result','team'].forEach(s=>$(s).hidden=s!==id);S.stage=id;$('toc').hidden=id!=='result';document.body.dataset.stage=id}
-const TOC=[['r0','The short version'],['r1','Your blot'],['r2','How they would work you'],['r3','Who gets furthest'],['r4','All nine levers'],['r5','Underneath'],['r6','Your top three'],['r8','Your feed'],['r9','Train your eye'],['r10','Your role in a team'],['r7','How you move people'],['r11','Bring it to your team'],['sci','The science']];
+const TOC=[['r0','The short version'],['r1','Your blot'],['r2','How they would work you'],['r3','Who gets furthest'],['r4','All nine levers'],['r12','Real or not?'],['r5','Underneath'],['r6','Your top three'],['r8','Your feed'],['r9','Train your eye'],['r10','Your role in a team'],['r7','How you move people'],['r11','Bring it to your team'],['sci','The science']];
 let tocObs=null;
+function wireAfter(){const box=$('after');if(!box)return;const got={};
+ box.querySelectorAll('.pq').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+q.dataset.k;got[k]=+b.dataset.v/4;
+  q.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  if(Object.keys(got).length===POST2.length){const avg=f=>{const a=POST2.map((p,i)=>[p,i]).filter(([p])=>p[2]===f).map(([,i])=>got[i]);return a.reduce((x,y)=>x+y,0)/a.length};
+   const after=Math.max(0,Math.min(1,(avg(0)-avg(1)+1)/2)),before=feedData(score()).disc,lab=d=>d>=.68?'Sharp':d>=.56?'Fair':'Blurred',diff=Math.round((after-before)*100);
+   $('afterOut').innerHTML=`<div class="feed"><div class="score"><span>Before the drill</span><b>${lab(before)}</b></div><div class="score"><span>After the drill</span><b>${lab(after)}</b></div></div>
+   <p class="lead">${diff>=8?'You told plain reports from manipulative ones more clearly after naming the tricks. That is the effect prebunking research looks for.':diff<=-8?'Your second look was less sharp than your first. Six posts is a small sample, and tiredness counts: try the drill again tomorrow.':'About the same before and after. If you were already sharp, there was little room to improve.'}</p>
+   <p class="note">Prebunking: learning a manipulation technique in a weakened form builds resistance to it (Roozenbeek and van der Linden). Effects in studies are real but modest, and these are only six posts, so read this as a rough indication.</p>`}}))}
 function wireDrill(){let right=0,done=0;
  document.querySelectorAll('.dq').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||q.dataset.done)return;q.dataset.done=1;done++;
   const d=DRILL[+q.dataset.k],ok=b.dataset.t===d[1];if(ok)right++;
   q.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.t===d[1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});
   q.querySelector('.why').innerHTML=`<b>${ok?'Right.':'Answer: '+TECH[d[1]][0].toLowerCase()+'.'}</b> ${TECH[d[1]][1]} ${TECH[d[1]][2]}`;
+  if(done===DRILL.length&&$('after')){$('after').hidden=false}
   $('tally').textContent=done===DRILL.length?`${right} of ${DRILL.length}. ${right>=5?'You can name the tricks, which is most of the defence.':'Read the ones you missed once more; naming is the skill.'}`:`${right} of ${done} so far.`}))}
 function buildToc(){
  const n=$('toc');n.innerHTML='<p>Your result</p><ol>'+TOC.map(([id,t],k)=>`<li><a href="#${id}" data-id="${id}"><span class="num">${String(k+1).padStart(2,'0')}</span>${t}</a></li>`).join('')+'</ol>';
- n.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const el=$(a.dataset.id);if(a.dataset.id==='sci')el.open=true;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+ n.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const el=$(a.dataset.id);if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
  if(tocObs)tocObs.disconnect();
  const links=[...n.querySelectorAll('a')];
  tocObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.toggleAttribute('aria-current',l.dataset.id===e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
@@ -701,7 +736,7 @@ function render(){
  $('plateNo').textContent=ROM(S.i+1);
  $('back').disabled=S.i===0;
  let h='',kind='';
- if(q.t==='s'){kind=`Testing ${L[q.l].n.toLowerCase()}`;h=`<h2>${esc(q.x)}</h2><p class="ask">How likely are you to go along with it?</p><div class="opts">${LS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
+ if(q.t==='s'||q.t==='o'){kind='Everyday scene';h=`<h2>${esc(q.x)}</h2><p class="ask">How likely are you to go along with it?</p><div class="opts">${LS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
  else if(q.t==='p'){kind='How you decide';h=`<h2>${esc(P[q.p])}</h2><p class="ask">How much is this like you?</p><div class="opts">${PS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
  else if(q.t==='c'){kind='What you\'d do';const c=C[q.c];SHOWN=ORD[q.c];h=`<h2>${esc(c[0])}</h2><p class="ask">Pick the one closest to what you would really do.</p><div class="opts">${SHOWN.map((oi,k)=>opt(oi+1,c[1][oi][0],a===oi+1,k+1)).join('')}</div>`;$('hint').hidden=false}
  else if(q.t==='w'||q.t==='v'){kind='How you see people';h=`<h2>${esc(q.t==='w'?W[q.w][0]:V[q.v])}</h2><p class="ask">How much do you agree?</p><div class="opts">${AS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
@@ -712,7 +747,7 @@ function render(){
  $('qkind').textContent=kind;$('hint').textContent=q.t==='c'||q.t==='d'||q.t==='g'?'Keys 1 to 4 work too':'Keys 1 to 5 work too';
  const part=PARTS[q.key];if(part)h=`<div class="part"><b>${part[0]}</b><span>${part[1]}</span></div>`+h;
  $('qbody').innerHTML=`<div class="enter">${h}</div>`;
- $('cap').innerHTML=q.t==='s'||q.t==='c'||q.t==='w'||q.t==='v'?`Ink spreads where a lever pulls. <b>Red</b> marks the last pull.`:q.t==='n'?'The feed leaves no ink. Only levers do.':q.t==='g'?'The room leaves no ink. Only levers do.':'Now the drives underneath the levers.';
+ $('cap').innerHTML=q.t==='s'||q.t==='o'||q.t==='c'||q.t==='w'||q.t==='v'?`Ink spreads where a lever pulls. <b>Red</b> marks the last pull.`:q.t==='n'?'The feed leaves no ink. Only levers do.':q.t==='g'?'The room leaves no ink. Only levers do.':'Now the drives underneath the levers.';
 }
 let busy=false;
 function pick(v){
@@ -731,13 +766,18 @@ $('start').addEventListener('click',()=>begin('long'));$('startShort').addEventL
 /* ---------- scoring ---------- */
 function score(){
  const ls=L.map(()=>0);
- Q.forEach((q,i)=>{if(q.t==='s')ls[q.l]+=(S.a[i]||3)-1});
- const mx=levMax(),lev=ls.map((v,i)=>mx[i]?v/mx[i]:0);
+ Q.forEach((q,i)=>{if(q.t==='s'&&S.a[i])ls[q.l]+=S.a[i]-1});
+ const mx=levMax(),lev=ls.map((v,i)=>mx[i]?v/mx[i]:0),nItems=L.map((_,l)=>Q.filter((q,i)=>q.t==='s'&&q.l===l&&S.a[i]).length);
+ const okv=[];Q.forEach((q,i)=>{if(q.t==='o'&&S.a[i])okv.push({l:q.l,v:(S.a[i]-1)/4})});
+ const mv=[];Q.forEach((q,i)=>{if(q.t==='s'&&S.a[i])mv.push((S.a[i]-1)/4)});
+ const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+ const legit=avg(okv.map(o=>o.v)),manip=avg(mv);
+ const trust=legit===null||manip===null?null:{legit,manip,disc:Math.max(0,Math.min(1,(legit-manip+1)/2)),blind:okv.filter(o=>o.v-lev[o.l]<.25).map(o=>o.l)};
  let gain=0,nf=0;Q.forEach((q,i)=>{if(q.t==='f'){nf++;if(S.a[i]===1)gain++}});
  const di=k=>D[(S.a[Q.findIndex(q=>q.t==='d'&&q.k===k)]||1)-1];
  const pa=Q.findIndex(q=>q.t==='p'&&q.p===0),pb=Q.findIndex(q=>q.t==='p'&&q.p===1);
- const fast=(((S.a[pa]||3)-1)+(5-(S.a[pb]||3)))/8;
- return{lev,gain:nf?gain/nf:.5,want:di('want'),fear:di('fear'),fast,pull:lev.reduce((s,v)=>s+v,0)/lev.length};
+ const fast=S.a[pa]&&S.a[pb]?((S.a[pa]-1)+(5-S.a[pb]))/8:S.a[pa]?(S.a[pa]-1)/4:S.a[pb]?(5-S.a[pb])/4:.5;
+ return{lev,nItems,trust,gain:nf?gain/nf:.5,want:di('want'),fear:di('fear'),fast,pull:lev.reduce((s,v)=>s+v,0)/lev.length};
 }
 function triad(R){
  const idx=id=>L.findIndex(l=>l.id===id);
@@ -773,6 +813,18 @@ function readBlot(R,ord){
  <p class="note">The black spine down the middle is the same for everyone. The second and third tests leave no ink, so the blot only shows what moves you.</p></div>`;
 }
 const band=v=>v<.3?'Low':v<.5?'Some':v<.7?'Marked':'High';
+const trustLabel=T=>T.legit-T.manip>=.4?'Sharp':T.legit-T.manip>=.2?'Fair':T.manip>=.5?'Too trusting':T.legit<.5?'Doubts everything':'Blurred';
+function trustHTML(R){const T=R.trust;if(!T)return '';const lab=trustLabel(T),pct=v=>Math.round(v*100);
+ const read={Sharp:'You went along with the ordinary requests and held back on the manipulative ones. That gap is the skill that protects you.',Fair:'You treated ordinary and manipulative requests differently, but not by much. On a tired or busy day the gap could close.','Too trusting':'You went along with manipulative requests almost as readily as ordinary ones. The lever, not the request, decided.','Doubts everything':'You held back on the manipulative requests, and on the ordinary ones too. Refusing everything feels safe, but it costs you real help and real opportunities, and it is tiring.',Blurred:'Your answers to ordinary and manipulative requests were close together, so the lever matters more than what is actually being asked.'}[lab];
+ const blind=[...new Set(T.blind)].map(l=>esc(L[l].n.toLowerCase()));
+ return `<h2 class="sec" id="r12">Real or not?</h2>
+ <p class="lead">Some scenes were perfectly ordinary requests that pull the same levers: a real deadline, a neighbour's fair favour. Comparing your answers to those with your answers to the manipulative versions shows whether you react to the request or only to the lever.</p>
+ <div class="feed"><div class="score"><span>Telling real from fake</span><b>${lab}</b></div>
+ <div><p class="lead">${read}</p>
+ <p>You went along with ordinary requests at <b>${band(T.legit).toLowerCase()}</b> levels and with manipulative ones at <b>${band(T.manip).toLowerCase()}</b> levels.</p>
+ ${blind.length?`<p class="wire">Blind spot: ${blind.join(', ')}. Here you answered the manipulative version about as warmly as the real one.</p>`:''}</div></div>
+ <p class="note">This is the same logic as signal detection in perception research: what matters is not how often you say yes, but how well your yes follows the real situation.</p>`}
+
 const FORMAT={auth:'a fake expert or an official-looking source',herd:'a bandwagon: big numbers, trending, "everyone is sharing this"',urg:'emotional language and a countdown',rec:'something free that comes with a message attached',com:'a story that builds on what you already said you believe',like:'a messenger you like or who seems like you',uni:'us-versus-them, or a group to blame',kind:'an appeal on behalf of a victim',greed:'an offer that sounds too good to be true'};
 function feedData(R){
  const m=[],n=[],got=[];
@@ -795,8 +847,18 @@ function drill(){
  return `<h2 class="sec" id="r9">Train your eye</h2>
  <p class="lead">Naming a technique before you meet it builds resistance to it. Six posts. Name the trick in each.</p>
  <div class="drill">${DRILL.map((d,k)=>`<div class="dq" data-k="${k}"><p class="post sm">${esc(d[0])}</p><div class="dopts">${sh(d[2]).map(t=>`<button type="button" data-t="${t}">${TECH[t][0]}</button>`).join('')}</div><p class="why" aria-live="polite"></p></div>`).join('')}</div>
- <p class="tally" id="tally" aria-live="polite"></p>`;
+ <p class="tally" id="tally" aria-live="polite"></p>
+ <div class="after" id="after" hidden><h3 class="sub">Now look again</h3>
+ <p class="lead">Six new posts, three stories each told twice: once plainly, once with a trick. Rate how much you believe each one. Then compare with your feed score from before the drill.</p>
+ ${sh(POST2.map((x,k)=>k)).map(k=>`<div class="pq" data-k="${k}"><article class="post sm"><header><span class="av" aria-hidden="true">${esc(POST2[k][0][0].toUpperCase())}</span><span><b>@${esc(POST2[k][0])}</b><small>shared in a group chat</small></span></header><p>${esc(POST2[k][1])}</p></article><div class="dopts">${BS.map((b,v)=>`<button type="button" data-v="${v}">${b}</button>`).join('')}</div></div>`).join('')}
+ <div id="afterOut" aria-live="polite"></div></div>`;
 }
+const POST2=[['health_agency','Flu vaccines for this winter are available at pharmacies from Monday, the national health agency says.',0],
+['wakeup_now','What they are not telling you about this winter\'s flu jab. Share before it gets deleted.',1],
+['city_report','Average rents in Thessaloniki rose 8% this year, according to the property register.',0],
+['ourcity_first','Rents are exploding, and we all know who is buying up our city.',1],
+['road_survey','A survey of 2,000 drivers finds most support a lower speed limit near schools.',0],
+['real_drivers','Everyone already backs the new speed limit. Only selfish drivers still complain.',1]];
 function roleData(R){
  const c={drv:0,chk:0,con:0,str:0,voc:0};
  Q.forEach((q,i)=>{if(q.t==='g'&&S.a[i])c[G[q.g][1][S.a[i]-1][1]]++});
@@ -812,11 +874,28 @@ function room(R){
  <dl><dt>What you give a team</dt><dd>${r.gives}</dd><dt>Where it goes wrong</dt><dd>${r.risk}</dd><dt>Work that suits it</dt><dd>${r.fit}</dd><dt>You balance well with</dt><dd>${ROLE[r.pair].n.toLowerCase()}</dd></dl></div>
  <div class="under two">
  <div><h3>Group pressure on you</h3><div class="big">${band(RD.press)}</div><div class="meter m2"><i style="left:${pct(RD.press)}%"></i></div><p>${RD.press>=.5?'Social proof and unity both move you, so a room that agrees fast will carry you with it. Write your view down before the meeting.':'A room that agrees fast does not carry you easily. Say so when you see it happening; groups need that.'}</p></div>
- <div><h3>As the check on a decision</h3><div class="big">${RD.check>=.6?'Strong':D.check>=.4?'Fair':'Weak'}</div><div class="meter m2"><i style="left:${pct(RD.check)}%"></i></div><p>${RD.check>=.6?'Authority and deadlines barely move you. You are a good final check on payments, approvals and anything urgent.':'Authority and deadlines move you, which is exactly how fraud reaches approvals. Pair with a second person on urgent requests.'}</p></div>
+ <div><h3>As the check on a decision</h3><div class="big">${RD.check>=.6?'Strong':RD.check>=.4?'Fair':'Weak'}</div><div class="meter m2"><i style="left:${pct(RD.check)}%"></i></div><p>${RD.check>=.6?'Authority and deadlines barely move you. You are a good final check on payments, approvals and anything urgent.':'Authority and deadlines move you, which is exactly how fraud reaches approvals. Pair with a second person on urgent requests.'}</p></div>
  </div>
  <p class="note">Team roles here are styles, drawn from what you said you would do. They are for knowing yourself and your team, not for hiring or screening anyone.</p>`;
 }
 
+
+const FOLD={r3:'Which Dark Triad style would get furthest with you',r12:'Do you react to the request, or only to the lever?',r5:'Gain or loss, what you chase, what you fear, how fast you decide',r6:'How each of your top levers works, and your defence',r8:'How much propaganda gets past you',r9:'Six posts: name the trick',r10:'The role you take in a group',r7:'How you move people, and your own Dark Triad tendencies',r11:'Your team code and the team map'};
+function foldResult(){
+ const root=$('result').querySelector('.enter');if(!root)return;
+ const stops=new Set(Object.keys(FOLD).concat(['r0','r1','r2','r4','sci']));
+ Object.keys(FOLD).forEach(id=>{const el=$(id);if(!el||el.closest('details.fold'))return;
+  const d=document.createElement('details');d.className='fold';
+  const sm=document.createElement('summary');
+  const title=el.matches('h2')?el.textContent:(el.querySelector('h2')||{textContent:''}).textContent;
+  sm.innerHTML=`<span class="ft">${esc(title)}</span><span class="fs">${esc(FOLD[id])}</span>`;
+  d.appendChild(sm);el.before(d);
+  const move=[el];
+  if(el.matches('h2')){let n=el.nextElementSibling;while(n&&!(n.id&&stops.has(n.id))&&!n.matches('h2.sec[id]')&&!n.matches('.acts')&&!n.matches('#copied')&&!n.matches('figure.share')){move.push(n);n=n.nextElementSibling}}
+  move.forEach(m=>d.appendChild(m));
+  el.removeAttribute('id');d.id=id;if(el.matches('h2'))el.classList.add('fh');
+ });
+}
 function result(){
  const R=score(),ord=[...R.lev.keys()].sort((a,b)=>R.lev[b]-R.lev[a]),t1=L[ord[0]],t2=L[ord[1]],TR=triad(R);S._tr=TR[0].n;
  INK.set(R.lev,ord.slice(0,3));
@@ -831,12 +910,13 @@ function result(){
  $('result').innerHTML=`<div class="enter">
  <h1 style="--len:${Math.max(5,t1.n.length)}"><small>Your strongest lever is</small>${esc(t1.n)}</h1>
  <p class="lead">${esc(t1.how)}</p>
- <p class="lead">Your second is ${esc(t2.n.toLowerCase())}. Overall: ${pullW.toLowerCase()}, <span class="num">${pct(R.pull)}</span> of 100.</p>
+ <p class="lead">Your second is ${esc(t2.n.toLowerCase())}. Overall: ${pullW.toLowerCase()}.</p>
  <div class="gist" id="r0" aria-label="The short version">
  <div><span>Pulls you hardest</span><b>${esc(t1.n)}, then ${esc(t2.n.toLowerCase())}</b></div>
  <div><span>Would get furthest with you</span><b>${esc(TR[0].n)}</b></div>
  <div><span>In a team</span><b>${ROLE[roleData(R).top].n}</b></div>
- <div><span>Against misinformation</span><b>${feedData(R).label}, ${Math.round(feedData(R).disc*100)} of 100</b></div>
+ <div><span>Against misinformation</span><b>${feedData(R).label}</b></div>
+ ${R.trust?`<div><span>Telling real from fake requests</span><b>${trustLabel(R.trust)}</b></div>`:''}
  <div><span>Stop and check when</span><b>you feel ${esc(R.want.n.toLowerCase())} and a deadline at once</b></div>
  ${since?`<div><span>Since your last test</span><b>${since}</b></div>`:''}
  </div>
@@ -845,10 +925,12 @@ function result(){
  <p>They would offer <b>${esc(R.want.bait)}</b>, frame it <b>${frame}</b>, lean on <b>${esc(t1.n.toLowerCase())}</b> and <b>${esc(t2.n.toLowerCase())}</b>, ${speed}. If that failed, the threat would be <b>${esc(R.fear.threat)}</b>.</p>
  <p class="wire">Your tripwire: when you feel the pull of ${esc(R.want.n.toLowerCase())} and a clock at the same time, stop and verify.</p></div>
  <h2 class="sec" id="r3">Who gets furthest with you</h2>
- <div class="trio">${TR.map((t,k)=>`<div class="t${k===0?' first':''}"><h3>${esc(t.n)}</h3><span class="num">${pct(t.s)}</span><span class="rail"><i data-w="${pct(t.s)}"></i></span><p>${esc(t.how)}</p></div>`).join('')}</div>
+ <div class="trio">${TR.map((t,k)=>`<div class="t${k===0?' first':''}"><h3>${esc(t.n)}</h3><span class="num">${band(t.s)}</span><span class="rail"><i data-w="${pct(t.s)}"></i></span><p>${esc(t.how)}</p></div>`).join('')}</div>
  <p class="note">This ranks the tactics research links to each Dark Triad trait against your own lever scores. It describes tactics, not people, and is not validated.</p>
  <h2 class="sec" id="r4">All nine levers</h2>
- <div class="bars">${ord.map((i,k)=>`<div class="row${k<3?' top3':''}"><span>${esc(L[i].n)}</span><span class="rail"><i data-w="${pct(R.lev[i])}"></i></span><span class="num">${pct(R.lev[i])}</span></div>`).join('')}</div>
+ <div class="bars">${ord.map((i,k)=>`<div class="row${k<3?' top3':''}"><span>${esc(L[i].n)}</span><span class="rail"><i data-w="${pct(R.lev[i])}"></i></span><span class="num">${band(R.lev[i])}</span></div>`).join('')}</div>
+ <p class="note">Each lever is read from ${S.mode==='short'?'two scenes in the quick version (three in the full test)':'three scenes'}, so treat the bands as rough: Low, Some, Marked, High. They show how strongly the scenes moved you on this test's own scale, not how you compare with other people. There are no norms yet.</p>
+ ${trustHTML(R)}
  <h2 class="sec" id="r5">Underneath the levers</h2>
  <div class="under">
  <div><h3>What moves you</h3><div class="big">${focus==='gain'?'Gains':focus==='safety'?'Threats':'Both'}</div>
@@ -859,7 +941,7 @@ function result(){
  <div><h3>How you decide</h3><div class="big">${R.fast>=.5?'Fast':'Slow'}</div><p>${R.fast>=.5?'You run on first impressions. Most scam victims are caught in this fast mode.':'You check before acting. Your risk is detail-heavy cons that look like due diligence.'}</p></div>
  </div>
  <h2 class="sec" id="r6">Your top three, decoded</h2>
- ${ord.slice(0,3).map(i=>{const l=L[i];return `<div class="dec"><h3>${esc(l.n)} <span class="num">${pct(R.lev[i])}/100</span></h3><dl>
+ ${ord.slice(0,3).map(i=>{const l=L[i];return `<div class="dec"><h3>${esc(l.n)} <span class="num">${band(R.lev[i])}</span></h3><dl>
  <dt>How it works</dt><dd>${esc(l.how)}</dd>
  <dt>How manipulators use it</dt><dd>${esc(l.dark)}</dd>
  <dt>The pattern to spot</dt><dd>${esc(l.spot)}</dd>
@@ -878,7 +960,7 @@ function result(){
  <div class="trio dt">${['M','N','P'].map(k=>`<div class="t"><h3>${TRAITS[k][0]}</h3><span class="num">${pct(H.sc[k])}<small> / 100 · ${band(H.sc[k])}</small></span><span class="rail"><i data-w="${pct(H.sc[k])}"></i></span><p>${TRAITS[k][1]}</p></div>`).join('')}
  <div class="t first"><h3>Dark core</h3><span class="num">${pct(H.core)}<small> / 100 · ${band(H.core)}</small></span><span class="rail"><i data-w="${pct(H.core)}"></i></span><p>The average of the three. Most people score somewhere above zero: these are everyday personality traits, not disorders.</p></div></div>
  ${H.ideal>=.7?`<p class="flag">Your answers to two honesty checks were unusually saintly. People who answer that way tend to describe themselves as better than they act, so read these scores as a floor.</p>`:''}
- <p class="note">Scores are a percentage of the maximum possible on this test's own items, not a percentile against other people. This is not a diagnostic tool and has not been validated.</p>
+ <p class="note">Indicative only. Each trait rests on two statements plus a few hidden choices, far fewer than a research questionnaire such as the Short Dark Triad (27 items). Scores are a percentage of the maximum on this test's own items, not a percentile against other people. This is not a diagnostic tool and has not been validated.</p>
  <details class="plates"><summary>Which questions measured what</summary><p>Plate numbers. Machiavellianism ${plates(H.where.M)}; narcissism ${plates(H.where.N)}; psychopathy ${plates(H.where.P)}; tactics ${plates(H.where.tac)}; honesty checks ${plates(H.vplates)}.</p></details>
  </div>`})()}
  <h2 class="sec" id="r11">Bring it to your team</h2>
@@ -899,7 +981,7 @@ function result(){
  $('why').onclick=()=>{$('sci').open=true;$('sci').scrollIntoView({behavior:'smooth'})};
  $('copy').onclick=async()=>{const txt=`Architect Influence. Which lever moves me? Strongest: ${t1.n}, then ${t2.n}. Moved by ${focus==='gain'?'gains':focus==='safety'?'threats':'both gains and threats'}; I chase ${R.want.n.toLowerCase()} and fear losing ${R.fear.n.toLowerCase()}. ${TR[0].n} would get furthest with me. In a team I am ${ROLE[roleData(R).top].n.toLowerCase()}; against misinformation, ${feedData(R).label.toLowerCase()}. Tripwire: ${t1.def} (Architect Influence)`;
   try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied.'}catch(e){$('copied').textContent=txt}};
- wireDrill();buildToc();save();
+ foldResult();wireDrill();wireAfter();buildToc();save();
  const base=summaryOf(R),upd=()=>{const o={...base,n:$('tname').value.trim().slice(0,30)};if(!$('tdark').checked)delete o.t;$('tcode').value=encode(o)};
  $('tname').oninput=upd;$('tdark').onchange=upd;upd();
  $('tcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('tcode').value);$('tcopied').textContent='Copied. Send it to whoever builds the team map.'}catch(e){$('tcode').select();$('tcopied').textContent='Select the code and copy it.'}};
