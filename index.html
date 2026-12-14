@@ -485,7 +485,7 @@ body[data-stage=result] .card figcaption{display:none}
 <p>Up to sixteen questions measure how you influence people and how much of the Dark Triad you show, mixed in among the others so they are harder to game. The "what would you do" items are forced-choice: every option sounds reasonable, and forced-choice formats are harder to fake than agree–disagree scales. Two items check for answers that look too good to be true. The items are original. For a validated measure, use the Short Dark Triad (SD3; Jones and Paulhus, 2014).</p>
 <p>The "which of the three" ranking maps your lever scores onto the tactics research links to each Dark Triad trait. It describes tactics, not people, and is illustrative rather than validated. The inkblot is a picture of your answers, not a projective test.</p>
 <h3>The feed and the team</h3>
-<p>The feed posts are original. Half use one of the manipulation techniques studied in inoculation research (emotional language, false choices, scapegoating, attacking the person, fake experts, conspiracy framing), the rest are plain reports. Discernment compares your belief in the two, after Pennycook and Rand's work on truth discernment; it rewards trusting good information as well as doubting bad. The drill follows prebunking studies such as the Bad News game (Roozenbeek and van der Linden, 2019), where naming techniques in advance reduced their effect.</p>
+<p>The feed posts are original. They come in matched pairs: the same story told once as a plain report and once with one manipulation technique studied in inoculation research (emotional language, false choices, attacking the person, fake science, conspiracy framing). Pairing keeps the topic constant, so the difference in your belief reflects the technique, not the subject. Discernment compares your belief in the two, after Pennycook and Rand's work on truth discernment; it rewards trusting good information as well as doubting bad. The drill follows prebunking studies such as the Bad News game (Roozenbeek and van der Linden, 2019), where naming techniques in advance reduced their effect.</p>
 <p>The team roles are original styles, drawn from forced choices about what you would do in a team, with the "check" role also leaning on how slowly you decide. Group pressure uses your social proof and unity scores, after the conformity research that began with Asch. They describe tendencies, not fixed types, and are not validated.</p>
 <h3>Further reading</h3>
 <ul>
@@ -568,16 +568,16 @@ fake:['Fake expert','A title or white coat stands in for evidence.','Look the ex
 consp:['Conspiracy framing','Questions hint at a hidden plot without showing it.','Ask what evidence would prove it wrong.'],
 crowd:['Bandwagon','The size of the crowd stands in for proof.','Ask whether you would believe it if you were the first.']};
 const N=[
-['dailytruthwire','SHOCKING: what they are putting in your children\'s cereal will make you sick','emo'],
-['healthinsider_','Doctor reveals the one fruit that reverses diabetes in 30 days','fake'],
-['askwhy_gr','Why won\'t the media talk about the real reason the bridge collapsed? Ask who profits.','consp'],
-['switchnow','Over 2 million people have already switched. Why haven\'t you?','crowd'],
-['cityhall_news','Council approves €4m to repair the harbour road. Work starts in March.',null],
+['dailytruthwire','SHOCKING: what they let into your children\'s breakfast. You will never look at cereal the same way.','emo'],
+['engineers_gr','Engineers\' report on the bridge collapse blames corroded cables. The full report is online.',null],
+['healthinsider_','Scientists confirm: sleeping nine hours reverses memory loss in 30 days.','fake'],
+['foodsafety_gr','The food safety agency recalls one batch of a breakfast cereal after an allergen labelling error.',null],
+['askwhy_gr','Why will no one explain the real reason the bridge fell? Ask who profits.','consp'],
 ['science_desk','Study of 12,000 adults finds a modest link between sleep and memory. Authors call for more research.',null],
 ['policy_now','Either we ban phones in schools now, or we accept a generation that cannot think.','dich'],
-['localvoice','Rents doubled in five years. Look at who moved into the area.','scape'],
-['realtalk','The professor behind the new climate study drives an SUV. Enough said.','adhom'],
-['transport_gov','Bus fares rise by 10 cents from January, the transport authority says.',null]];
+['edu_ministry','The ministry will trial a phone ban in 40 schools next year and publish the results.',null],
+['climate_desk','A peer-reviewed study estimates Greek summers will be 1.5°C hotter by 2050.',null],
+['realtalk','The professor behind the new climate study drives an SUV. Enough said.','adhom']];
 const BS=['Not at all','A little','Unsure','Mostly','Completely'];
 const ROLE={drv:{n:'The driver',does:'You move a group to a decision.',gives:'Momentum. Things get decided.',risk:'You can decide before the evidence is in, and a group under a deadline moves through you.',fit:'Crisis response, sprints, launches',pair:'chk'},
 chk:{n:'The second check',does:'You test a claim before the group acts on it.',gives:'Fewer expensive mistakes.',risk:'You can stall a group or be heard as negative, so people stop asking you.',fit:'Approvals, audit, fact-checking, security sign-off',pair:'drv'},
@@ -828,7 +828,7 @@ function trustHTML(R){const T=R.trust;if(!T)return '';const lab=trustLabel(T),pc
 const FORMAT={auth:'a fake expert or an official-looking source',herd:'a bandwagon: big numbers, trending, "everyone is sharing this"',urg:'emotional language and a countdown',rec:'something free that comes with a message attached',com:'a story that builds on what you already said you believe',like:'a messenger you like or who seems like you',uni:'us-versus-them, or a group to blame',kind:'an appeal on behalf of a victim',greed:'an offer that sounds too good to be true'};
 function feedData(R){
  const m=[],n=[],got=[];
- Q.forEach((q,i)=>{if(q.t!=='n')return;const v=((S.a[i]||3)-1)/4,x=N[q.n];if(x[2]){m.push(v);if(S.a[i]>=4)got.push(x[2])}else n.push(v)});
+ Q.forEach((q,i)=>{if(q.t!=='n'||!S.a[i])return;const v=(S.a[i]-1)/4,x=N[q.n];if(x[2]){m.push(v);if(S.a[i]>=4)got.push(x[2])}else n.push(v)});
  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:.5,bm=avg(m),bn=avg(n),disc=Math.max(0,Math.min(1,(bn-bm+1)/2));
  const label=disc>=.68?'Sharp':disc>=.56?'Fair':bm>.5?'Too trusting':bn<.4?'Doubts everything':'Blurred';
  return{disc,bm,bn,got,label};
