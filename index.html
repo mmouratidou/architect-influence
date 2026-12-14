@@ -77,7 +77,7 @@ b,strong{font-weight:600}
 .mark.ser{top:5.4%;right:6%;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#5d514b}
 .card figcaption{position:absolute;left:6%;right:6%;bottom:4.5%;z-index:1;display:flex;justify-content:space-between;gap:12px;align-items:flex-end;font-size:12.5px;line-height:1.35;color:#4a3f3a}
 .card figcaption b{color:#7c1520;font-weight:600}
-@media(max-width:900px){.card{width:min(100%,380px)}}
+@media(max-width:900px){.card{width:min(100%,380px)}body:not([data-stage=result]):not([data-stage=quiz]):not([data-stage=team]) .card{width:min(56%,220px)}body[data-stage=quiz] .card{width:min(46%,180px)}}
 @media(max-width:520px){.card{width:min(86%,330px)}.card figcaption,.mark.ser{display:none}.top{font-size:12px}.brand{font-size:18px;white-space:nowrap}}
 
 section[hidden]{display:none!important}
@@ -89,6 +89,7 @@ section[hidden]{display:none!important}
 .pq .dopts button.on{background:#e05a55;border-color:#e05a55;color:#140808}
 .after .feed{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
 @media(hover:none){#hint{display:none}}
+details.fold+h2.sec{margin-top:44px}
 details.fold{border-top:1px solid #2a2626;margin:0}
 details.fold>summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;display:grid;gap:4px}
 details.fold>summary::-webkit-details-marker{display:none}
@@ -151,10 +152,10 @@ details.fold:last-of-type{border-bottom:1px solid #2a2626}
 </div>
 <p class="facts-line">The full test reads each lever from three scenes, the quick one from two. Both mix in ordinary requests to check you react to the request, not only the lever.</p>
 <ul class="gets">
-<li><span class="num">01</span><b>What moves you</b>The levers, drives and fears a manipulator would hook into.</li>
-<li><span class="num">02</span><b>How you move others</b>A hidden second test of your own tactics.</li>
-<li><span class="num">03</span><b>Your feed</b>Which propaganda techniques get past you, and a drill to train them out.</li>
-<li><span class="num">04</span><b>Your role in a team</b>The part you play in a group, and where group pressure gets you.</li>
+<li><b>What moves you</b>The levers, drives and fears a manipulator would hook into.</li>
+<li><b>How you move others</b>A hidden second test of your own tactics.</li>
+<li><b>Your feed</b>Which propaganda techniques get past you, and a drill to train them out.</li>
+<li><b>Your role in a team</b>The part you play in a group, and where group pressure gets you.</li>
 </ul>
 <div class="triad">
 <h2>At the end: which of the three would get furthest with you.</h2>
@@ -242,12 +243,13 @@ details.fold:last-of-type{border-bottom:1px solid #2a2626}
 .trio .t.first .num{color:var(--bone)}
 .note{font-size:13.5px;color:var(--faint);margin:14px 0 0;max-width:62ch}
 .bars{display:grid;gap:0;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:9em minmax(0,1fr) 2.6em;align-items:center;gap:16px;font-size:15px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 4.6em;align-items:center;gap:16px;font-size:15px;padding:9px 0;border-bottom:1px solid var(--line)}
 .row .rail{height:8px;background:var(--line)}
 .row .rail i{display:block;height:100%;width:0;background:#6d625c;transition:width 1s var(--ease)}
 .row.top3 .rail i{background:var(--blood-hi)}
 .row.top3 span:first-child{color:var(--bone);font-weight:600}
 .row span:first-child{color:var(--dim)}
+.row .num,.trio .t .num,.dec h3 .num{font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .row .num{text-align:right}
 .under{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 .under > div{padding:20px 22px 22px 0;border-bottom:1px solid var(--line)}
@@ -310,7 +312,7 @@ footer{padding:40px 0 0;font-size:13px;color:var(--faint)}
 .toc p{margin:0 0 8px;color:var(--faint);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
 .toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .toc a{display:flex;gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);color:var(--dim);text-decoration:none;transition:color .2s}
-.toc a .num{color:var(--faint);font-size:12px}
+.toc a .num{display:none}
 .toc a:hover,.toc a[aria-current]{color:var(--bone)}
 .toc a[aria-current] .num{color:var(--blood-text)}
 body[data-stage=result] .plate-col{flex-direction:column}
@@ -333,8 +335,8 @@ body[data-stage=result] .card{width:min(100%,calc((100svh - 420px) * .77),330px)
 .resume button:hover{color:var(--blood-text)}
 #qbody .enter{animation-duration:.45s}
 .gets{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line);max-width:56ch}
-.gets li{display:grid;grid-template-columns:2.6em minmax(0,1fr);column-gap:10px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15px}
-.gets .num{grid-row:span 2;color:var(--blood-text);font-size:12px;padding-top:4px}
+.gets li{display:grid;grid-template-columns:minmax(0,1fr);padding:11px 0;border-bottom:1px solid var(--line);color:var(--dim);font-size:15px}
+.gets .num{display:none}
 .gets b{color:var(--bone);font-weight:600;display:block}
 .modes{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:28px}
 .modes .go{margin:0}
@@ -880,7 +882,7 @@ function room(R){
 }
 
 
-const FOLD={r3:'Which Dark Triad style would get furthest with you',r12:'Do you react to the request, or only to the lever?',r5:'Gain or loss, what you chase, what you fear, how fast you decide',r6:'How each of your top levers works, and your defence',r8:'How much propaganda gets past you',r9:'Six posts: name the trick',r10:'The role you take in a group',r7:'How you move people, and your own Dark Triad tendencies',r11:'Your team code and the team map'};
+const FOLD={r3:'Narcissist, Machiavellian or Psychopath: whose style works on you',r12:'Do you react to the request, or only to the lever?',r5:'Gain or loss, what you chase, what you fear, how fast you decide',r6:'How each of your top levers works, and your defence',r8:'How much propaganda gets past you',r9:'Six posts: name the trick',r10:'The role you take in a group',r7:'How you move people, and your own Dark Triad tendencies',r11:'Your team code and the team map'};
 function foldResult(){
  const root=$('result').querySelector('.enter');if(!root)return;
  const stops=new Set(Object.keys(FOLD).concat(['r0','r1','r2','r4','sci']));
