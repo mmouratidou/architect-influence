@@ -89,6 +89,20 @@ section[hidden]{display:none!important}
 .pq .dopts button.on{background:#e05a55;border-color:#e05a55;color:#140808}
 .after .feed{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}
 @media(hover:none){#hint{display:none}}
+
+.opt .drop{display:block;width:calc(5px + var(--s) * 5px);aspect-ratio:1;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:radial-gradient(circle at 40% 38%,#3a3434,#141111 70%);box-shadow:0 0 0 1px var(--line-2);margin-right:6px;transition:transform .35s var(--ease),background .25s}
+.opt:hover .drop{transform:scale(1.15)}
+.opt.on .drop{background:radial-gradient(circle at 40% 38%,#f4ecdf,#d8cdbd 70%);box-shadow:none;transform:scale(1.25)}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-4px,-50%);display:flex;align-items:center;gap:0}
+.pin::before{content:'';width:9px;height:9px;border-radius:50%;background:#140808;box-shadow:0 0 0 2px var(--paper),0 0 0 3px #140808;flex:none}
+.pin.flip{flex-direction:row-reverse;transform:translate(calc(-100% + 4px),-50%)}
+.pin i{display:block;height:1px;background:#140808;width:var(--len,40px)}
+.pin b{font:700 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;background:#140808;color:var(--paper);padding:5px 7px 4px;white-space:nowrap}
+.pin.k0 b{background:var(--blood);color:#fff}
+.pin small{display:block;font:500 10px/1 var(--mono);opacity:.75;margin-top:2px}
+@media (prefers-reduced-motion:no-preference){.pin{animation:pinIn .6s var(--ease) both;animation-delay:calc(.9s + var(--d,0) * .25s)}@keyframes pinIn{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}}
+@media(max-width:520px){.row{grid-template-columns:7.2em minmax(0,1fr) 5.2em;gap:10px;font-size:14px}.row .num{font-size:12px;letter-spacing:.02em}}
 details.fold+h2.sec{margin-top:44px}
 details.fold{border-top:1px solid #2a2626;margin:0}
 details.fold>summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;display:grid;gap:4px}
@@ -187,7 +201,7 @@ details.fold:last-of-type{border-bottom:1px solid #2a2626}
 .q h2{font-size:clamp(32px,3.5vw,48px);font-weight:700;line-height:1.02;margin-bottom:14px;max-width:22ch}
 .q .ask{color:var(--dim);margin:0 0 26px;font-size:16px}
 .opts{border-top:1px solid var(--line-2)}
-.opt{position:relative;display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-2);padding:0 16px 0 4px;min-height:58px;font-size:17px;isolation:isolate;
+.opt{position:relative;display:grid;grid-template-columns:3em minmax(0,1fr) auto;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-2);padding:0 16px 0 4px;min-height:58px;font-size:17px;isolation:isolate;
  transition:color .25s var(--ease)}
 .opt::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ground-3);opacity:0;transition:opacity .25s var(--ease)}
 .opt::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--blood);clip-path:inset(0 100% 0 0);transition:clip-path .38s var(--ease)}
@@ -242,7 +256,7 @@ details.fold:last-of-type{border-bottom:1px solid #2a2626}
 .trio .t.first .rail i{background:var(--blood-hi)}
 .trio .t.first .num{color:var(--bone)}
 .note{font-size:13.5px;color:var(--faint);margin:14px 0 0;max-width:62ch}
-.bars{display:grid;gap:0;border-top:1px solid var(--line)}
+.bars{display:grid;gap:0;border-top:1px solid var(--line);overflow-x:clip}
 .row{display:grid;grid-template-columns:9em minmax(0,1fr) 4.6em;align-items:center;gap:16px;font-size:15px;padding:9px 0;border-bottom:1px solid var(--line)}
 .row .rail{height:8px;background:var(--line)}
 .row .rail i{display:block;height:100%;width:0;background:#6d625c;transition:width 1s var(--ease)}
@@ -345,7 +359,7 @@ body[data-stage=result] .card{width:min(100%,calc((100svh - 420px) * .77),330px)
 .modes .go small{order:3;flex-basis:100%;margin-top:-2px}
 .quick{text-align:left;padding:10px 22px;font-weight:600}
 .facts-line{font-size:13.5px!important;color:var(--faint)!important;margin-top:12px!important}
-.part{display:grid;gap:4px;border-left:3px solid var(--blood);padding:4px 0 4px 14px;margin:0 0 26px}
+.part{display:grid;gap:4px;border-top:1px solid var(--blood);border-bottom:1px solid var(--line-2);padding:12px 0;margin:0 0 26px}
 .part b{font-family:var(--disp);font-size:22px;text-transform:uppercase;letter-spacing:.04em}
 .part span{color:var(--dim);font-size:15px;max-width:52ch}
 .post{background:var(--ground-2);border:1px solid var(--line-2);border-radius:10px;padding:16px 18px;margin:0 0 6px;max-width:560px}
@@ -700,7 +714,7 @@ const INK=(()=>{
 /* ---------- quiz ---------- */
 function levMax(){const m=L.map(()=>0);Q.forEach((q,i)=>{if(q.t==='s'&&S.a[i])m[q.l]+=4});return m}
 function liveScores(){const ls=L.map(()=>0),m=levMax();/* answered only */Q.forEach((q,i)=>{if(q.t==='s'&&S.a[i])ls[q.l]+=S.a[i]-1});return ls.map((v,i)=>m[i]?v/m[i]:0)}
-function show(id){['intro','quiz','result','team'].forEach(s=>$(s).hidden=s!==id);S.stage=id;$('toc').hidden=id!=='result';document.body.dataset.stage=id}
+function show(id){['intro','quiz','result','team'].forEach(s=>$(s).hidden=s!==id);if(id!=='result'){const pb=document.querySelector('.card .pins');if(pb)pb.remove()}S.stage=id;$('toc').hidden=id!=='result';document.body.dataset.stage=id}
 const TOC=[['r0','The short version'],['r1','Your blot'],['r2','How they would work you'],['r3','Who gets furthest'],['r4','All nine levers'],['r12','Real or not?'],['r5','Underneath'],['r6','Your top three'],['r8','Your feed'],['r9','Train your eye'],['r10','Your role in a team'],['r7','How you move people'],['r11','Bring it to your team'],['sci','The science']];
 let tocObs=null;
 function wireAfter(){const box=$('after');if(!box)return;const got={};
@@ -730,7 +744,7 @@ const KEY='al-lever-v2';
 function save(){try{localStorage.setItem(KEY,JSON.stringify({stage:S.stage,i:S.i,a:S.a,mode:S.mode}))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function forget(){try{localStorage.removeItem(KEY)}catch(e){}}
-function opt(i,label,on,num){return `<button class="opt${on?' on':''}" data-v="${i}" aria-pressed="${on?'true':'false'}"><span class="n">${num}</span><span>${esc(label)}</span></button>`}
+function opt(i,label,on,num,ink){return `<button class="opt${on?' on':''}" data-v="${i}" aria-pressed="${on?'true':'false'}"><span class="n">${num}</span><span>${esc(label)}</span>${ink?`<i class="drop" style="--s:${ink}" aria-hidden="true"></i>`:''}</button>`}
 function render(){
  const q=Q[S.i],a=S.a[S.i];
  [...$('ticks').children].forEach((el,k)=>el.className=k===S.i?'now':S.a[k]?'done':'');
@@ -738,8 +752,8 @@ function render(){
  $('plateNo').textContent=ROM(S.i+1);
  $('back').disabled=S.i===0;
  let h='',kind='';
- if(q.t==='s'||q.t==='o'){kind='Everyday scene';h=`<h2>${esc(q.x)}</h2><p class="ask">How likely are you to go along with it?</p><div class="opts">${LS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
- else if(q.t==='p'){kind='How you decide';h=`<h2>${esc(P[q.p])}</h2><p class="ask">How much is this like you?</p><div class="opts">${PS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
+ if(q.t==='s'||q.t==='o'){kind='Everyday scene';h=`<h2>${esc(q.x)}</h2><p class="ask">How likely are you to go along with it?</p><div class="opts">${LS.map((s,k)=>opt(k+1,s,a===k+1,k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
+ else if(q.t==='p'){kind='How you decide';h=`<h2>${esc(P[q.p])}</h2><p class="ask">How much is this like you?</p><div class="opts">${PS.map((s,k)=>opt(k+1,s,a===k+1,k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
  else if(q.t==='c'){kind='What you\'d do';const c=C[q.c];SHOWN=ORD[q.c];h=`<h2>${esc(c[0])}</h2><p class="ask">Pick the one closest to what you would really do.</p><div class="opts">${SHOWN.map((oi,k)=>opt(oi+1,c[1][oi][0],a===oi+1,k+1)).join('')}</div>`;$('hint').hidden=false}
  else if(q.t==='w'||q.t==='v'){kind='How you see people';h=`<h2>${esc(q.t==='w'?W[q.w][0]:V[q.v])}</h2><p class="ask">How much do you agree?</p><div class="opts">${AS.map((s,k)=>opt(k+1,s,a===k+1,k+1)).join('')}</div>`;$('hint').hidden=false}
  else if(q.t==='f'){kind='What moves you';const f=F[q.f];h=`<h2>${esc(f[0])}</h2><p class="ask">Pick the closer one, even if both fit.</p><div class="opts">${opt(1,f[1],a===1,'A')}${opt(2,f[2],a===2,'B')}</div>`;$('hint').hidden=true}
@@ -883,6 +897,13 @@ function room(R){
 
 
 const FOLD={r3:'Narcissist, Machiavellian or Psychopath: whose style works on you',r12:'Do you react to the request, or only to the lever?',r5:'Gain or loss, what you chase, what you fear, how fast you decide',r6:'How each of your top levers works, and your defence',r8:'How much propaganda gets past you',r9:'Six posts: name the trick',r10:'The role you take in a group',r7:'How you move people, and your own Dark Triad tendencies',r11:'Your team code and the team map'};
+
+function pinBlot(R){const card=document.querySelector('.card');if(!card)return;let box=card.querySelector('.pins');if(box)box.remove();
+ const A=[[.34,.16],[.64,.24],[.76,.38],[.44,.42],[.72,.54],[.30,.63],[.62,.72],[.74,.82],[.40,.86]];
+ const ord=L.map((_,i)=>i).sort((a,b)=>R.lev[b]-R.lev[a]).slice(0,3);
+ box=document.createElement('div');box.className='pins';box.setAttribute('aria-hidden','true');
+ box.innerHTML=ord.map((i,k)=>{const x=50+A[i][0]*50,y=A[i][1]*100,len=Math.max(14,(100-x)*0.55);return `<span class="pin k${k}${x>58?' flip':''}" style="left:${x}%;top:${y}%;--len:${len}px;--d:${k}"><i></i><b>${esc(L[i].n)}<small>${band(R.lev[i])}</small></b></span>`}).join('');
+ card.appendChild(box)}
 function foldResult(){
  const root=$('result').querySelector('.enter');if(!root)return;
  const stops=new Set(Object.keys(FOLD).concat(['r0','r1','r2','r4','sci']));
@@ -983,7 +1004,7 @@ function result(){
  $('why').onclick=()=>{$('sci').open=true;$('sci').scrollIntoView({behavior:'smooth'})};
  $('copy').onclick=async()=>{const txt=`Architect Influence. Which lever moves me? Strongest: ${t1.n}, then ${t2.n}. Moved by ${focus==='gain'?'gains':focus==='safety'?'threats':'both gains and threats'}; I chase ${R.want.n.toLowerCase()} and fear losing ${R.fear.n.toLowerCase()}. ${TR[0].n} would get furthest with me. In a team I am ${ROLE[roleData(R).top].n.toLowerCase()}; against misinformation, ${feedData(R).label.toLowerCase()}. Tripwire: ${t1.def} (Architect Influence)`;
   try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied.'}catch(e){$('copied').textContent=txt}};
- foldResult();wireDrill();wireAfter();buildToc();save();
+ foldResult();pinBlot(R);wireDrill();wireAfter();buildToc();save();
  const base=summaryOf(R),upd=()=>{const o={...base,n:$('tname').value.trim().slice(0,30)};if(!$('tdark').checked)delete o.t;$('tcode').value=encode(o)};
  $('tname').oninput=upd;$('tdark').onchange=upd;upd();
  $('tcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('tcode').value);$('tcopied').textContent='Copied. Send it to whoever builds the team map.'}catch(e){$('tcode').select();$('tcopied').textContent='Select the code and copy it.'}};
